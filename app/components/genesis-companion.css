@@ -1,220 +1,446 @@
-/* State-driven lightweight CSS animations for the approved GENESIS character. */
+/* GENESIS AI Signature Cinematic Experience V2
+ * GPU-friendly transform/opacity animations, reduced-motion, and visibility pause.
+ */
 
+.genesis-v2-root {
+  --g-obsidian: #071c17;
+  --g-deep: #103e30;
+  --g-emerald: #00c878;
+  --g-pearl: #f4f7f5;
+  --g-silver: #bfcbc6;
+}
+
+/* Precision Panel Silhouettes (Concepts A / B / C) */
+.genesis-shell-obsidian {
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+}
+
+.genesis-shell-titanium {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+.genesis-shell-nexus {
+  clip-path: polygon(
+    28px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%,
+    0 28px
+  );
+}
+
+.genesis-launcher-obsidian {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.genesis-launcher-titanium {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.genesis-msg-assistant-cut {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.genesis-msg-user-cut {
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+
+/* Approved Mascot Stage & Platform Transitions */
 .genesis-companion-art {
-  transform-origin: center 78%;
-  will-change: transform, filter, opacity;
+  transform-origin: center 80%;
+  will-change: transform, opacity;
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 320ms ease,
-    opacity 320ms ease;
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease,
+    filter 360ms ease;
 }
 
-.genesis-companion-aura {
+.genesis-platform-ring {
+  transform-origin: center center;
+  will-change: transform, opacity;
   transition:
-    transform 380ms ease,
-    opacity 380ms ease,
-    background 380ms ease;
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease;
 }
 
-/* 1. Idle — gentle floating & emerald breathing aura */
+.genesis-particle {
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.genesis-emblem-orbit {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.genesis-radial-lines {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.genesis-light-sweep {
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 1. IDLE */
 .genesis-companion-stage[data-state="idle"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-idle 4.2s ease-in-out infinite;
+  animation: genesis-v2-idle 4.6s ease-in-out infinite;
 }
 
-.genesis-companion-stage[data-state="idle"]:not([data-paused="true"]) .genesis-companion-aura {
-  animation: genesis-aura-breathe 4.2s ease-in-out infinite;
+.genesis-companion-stage[data-state="idle"]:not([data-paused="true"]) .genesis-platform-ring {
+  animation: genesis-ring-idle 4.6s ease-in-out infinite;
 }
 
-/* 2. Greeting — welcoming lift & bright emerald pulse */
-.genesis-companion-stage[data-state="greeting"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-greet 780ms cubic-bezier(0.22, 1, 0.36, 1);
+.genesis-companion-stage[data-state="idle"]:not([data-paused="true"]) .genesis-particle {
+  animation: genesis-particle-float 4.8s ease-in-out infinite;
 }
 
-.genesis-companion-stage[data-state="greeting"]:not([data-paused="true"]) .genesis-companion-aura {
-  opacity: 0.92;
+/* 2. HOVER */
+.genesis-companion-stage[data-state="hover"]:not([data-paused="true"]) .genesis-companion-art {
+  transform: translateY(-6px) scale(1.028);
+  filter: drop-shadow(0 18px 28px rgba(7, 28, 23, 0.4)) drop-shadow(0 0 14px rgba(0, 200, 120, 0.42));
+}
+
+.genesis-companion-stage[data-state="hover"]:not([data-paused="true"]) .genesis-platform-ring {
   transform: scale(1.08);
+  opacity: 0.96;
 }
 
-/* 3. Listening — attentive lean while user composes */
+.genesis-companion-stage[data-state="hover"]:not([data-paused="true"]) .genesis-particle {
+  animation: genesis-particle-float 3s ease-in-out infinite;
+}
+
+/* 3. ACTIVATION */
+.genesis-companion-stage[data-state="activation"]:not([data-paused="true"]) .genesis-companion-art {
+  animation: genesis-v2-activation 880ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.genesis-companion-stage[data-state="activation"]:not([data-paused="true"]) .genesis-platform-ring {
+  animation: genesis-ring-surge 880ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.genesis-companion-stage[data-state="activation"]:not([data-paused="true"]) .genesis-light-sweep {
+  animation: genesis-sweep 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 4. LISTENING */
 .genesis-companion-stage[data-state="listening"]:not([data-paused="true"]) .genesis-companion-art {
-  transform: translateY(-4px) rotate(-1.5deg) scale(1.015);
-  filter: drop-shadow(0 16px 26px rgba(8, 76, 45, 0.28)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.35));
+  transform: translateY(-4px) scale(1.015);
+  filter: drop-shadow(0 16px 26px rgba(7, 28, 23, 0.35)) drop-shadow(0 0 12px rgba(0, 200, 120, 0.38));
 }
 
-.genesis-companion-stage[data-state="listening"]:not([data-paused="true"]) .genesis-companion-aura {
-  opacity: 0.85;
-  transform: scale(1.05);
+.genesis-companion-stage[data-state="listening"]:not([data-paused="true"]) .genesis-platform-ring {
+  animation: genesis-ring-pulse 2s ease-in-out infinite;
 }
 
-/* 4. Thinking — rhythmic emerald core glow & subtle sway */
+.genesis-companion-stage[data-state="listening"]:not([data-paused="true"]) .genesis-particle {
+  animation: genesis-particle-float 2.6s ease-in-out infinite;
+}
+
+/* 5. THINKING */
 .genesis-companion-stage[data-state="thinking"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-think 1.15s ease-in-out infinite alternate;
+  animation: genesis-v2-think 1.25s ease-in-out infinite alternate;
 }
 
-.genesis-companion-stage[data-state="thinking"]:not([data-paused="true"]) .genesis-companion-aura {
-  animation: genesis-aura-think 1.15s ease-in-out infinite alternate;
+.genesis-companion-stage[data-state="thinking"]:not([data-paused="true"]) .genesis-platform-ring {
+  animation: genesis-ring-pulse 0.9s ease-in-out infinite;
 }
 
-/* 5. Responding — energetic rise & crisp emerald highlight */
+.genesis-companion-stage[data-state="thinking"]:not([data-paused="true"]) .genesis-wave-bar {
+  animation: genesis-wave 0.9s ease-in-out infinite;
+}
+
+.genesis-companion-stage[data-state="thinking"]:not([data-paused="true"]) .genesis-particle {
+  animation: genesis-particle-float 1.8s ease-in-out infinite;
+}
+
+/* 6. RESPONDING */
 .genesis-companion-stage[data-state="responding"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-respond 650ms ease-out;
+  animation: genesis-v2-respond 760ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.genesis-companion-stage[data-state="responding"]:not([data-paused="true"]) .genesis-companion-aura {
-  opacity: 0.95;
-  transform: scale(1.06);
-}
-
-/* 6. Happy — upbeat celebratory bounce & radiant emerald-lime aura */
-.genesis-companion-stage[data-state="happy"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-happy 900ms cubic-bezier(0.22, 1, 0.36, 1) 2;
-}
-
-.genesis-companion-stage[data-state="happy"]:not([data-paused="true"]) .genesis-companion-aura {
+.genesis-companion-stage[data-state="responding"]:not([data-paused="true"]) .genesis-platform-ring {
   opacity: 1;
-  transform: scale(1.12);
+  transform: scale(1.07);
 }
 
-/* 7. Sleep — calm low-power rest */
-.genesis-companion-stage[data-state="sleep"] .genesis-companion-art {
-  transform: translateY(6px) scale(0.96);
-  filter: drop-shadow(0 8px 14px rgba(8, 76, 45, 0.14)) brightness(0.92);
-  opacity: 0.88;
+.genesis-companion-stage[data-state="responding"]:not([data-paused="true"]) .genesis-light-sweep {
+  animation: genesis-sweep 720ms ease-out;
 }
 
-.genesis-companion-stage[data-state="sleep"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-sleep 5.6s ease-in-out infinite;
+/* 7. STANDBY */
+.genesis-companion-stage[data-state="standby"] .genesis-companion-art {
+  transform: translateY(5px) scale(0.96);
+  opacity: 0.78;
+  filter: drop-shadow(0 8px 14px rgba(7, 28, 23, 0.2)) saturate(0.85);
 }
 
-.genesis-companion-stage[data-state="sleep"] .genesis-companion-aura {
-  opacity: 0.3;
-  transform: scale(0.88);
+.genesis-companion-stage[data-state="standby"] .genesis-platform-ring {
+  opacity: 0.28;
+  transform: scale(0.9);
 }
 
-/* 8. Wake-up — crisp re-energizing rise */
+.genesis-companion-stage[data-state="standby"]:not([data-paused="true"]) .genesis-companion-art {
+  animation: genesis-v2-standby 6s ease-in-out infinite;
+}
+
+/* 8. WAKE-UP */
 .genesis-companion-stage[data-state="wake-up"]:not([data-paused="true"]) .genesis-companion-art {
-  animation: genesis-companion-wake 440ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: genesis-v2-wake 440ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Pause cleanly when tab/page is inactive */
-.genesis-companion-stage[data-paused="true"] .genesis-companion-art,
-.genesis-companion-stage[data-paused="true"] .genesis-companion-aura {
+.genesis-companion-stage[data-state="wake-up"]:not([data-paused="true"]) .genesis-platform-ring {
+  animation: genesis-ring-surge 440ms ease-out;
+}
+
+/* Welcome Emblem & Panel Reveal */
+.genesis-companion-stage:not([data-paused="true"]) .genesis-emblem-orbit {
+  animation: genesis-spin-slow 16s linear infinite;
+}
+
+.genesis-companion-stage:not([data-paused="true"]) .genesis-radial-lines {
+  animation: genesis-radial-breathe 4.5s ease-in-out infinite;
+}
+
+.genesis-panel-reveal {
+  animation: genesis-panel-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.genesis-msg-in {
+  animation: genesis-msg-enter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Visibility Pause */
+.genesis-companion-stage[data-paused="true"] * {
   animation-play-state: paused !important;
 }
 
-@keyframes genesis-companion-idle {
+/* Keyframes (transform + opacity primary) */
+@keyframes genesis-v2-idle {
   0%, 100% {
     transform: translateY(0px);
-    filter: drop-shadow(0 14px 22px rgba(8, 76, 45, 0.22));
+    filter: drop-shadow(0 16px 24px rgba(7, 28, 23, 0.28));
   }
   50% {
-    transform: translateY(-5px);
-    filter: drop-shadow(0 20px 28px rgba(8, 76, 45, 0.28)) drop-shadow(0 0 10px rgba(16, 185, 129, 0.22));
+    transform: translateY(-6px);
+    filter: drop-shadow(0 22px 30px rgba(7, 28, 23, 0.34)) drop-shadow(0 0 12px rgba(0, 200, 120, 0.25));
   }
 }
 
-@keyframes genesis-aura-breathe {
+@keyframes genesis-ring-idle {
   0%, 100% {
-    opacity: 0.55;
-    transform: scale(0.96);
+    opacity: 0.62;
+    transform: scale(0.97);
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.04);
+    opacity: 0.94;
+    transform: scale(1.03);
   }
 }
 
-@keyframes genesis-companion-greet {
+@keyframes genesis-ring-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes genesis-ring-surge {
   0% {
-    transform: translateY(6px) scale(0.95);
-    filter: drop-shadow(0 8px 14px rgba(8, 76, 45, 0.16));
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes genesis-particle-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.05);
+  }
+}
+
+@keyframes genesis-v2-activation {
+  0% {
+    transform: translateY(8px) scale(0.95);
+    opacity: 0.85;
   }
   45% {
-    transform: translateY(-8px) scale(1.03);
-    filter: drop-shadow(0 20px 30px rgba(8, 76, 45, 0.3)) drop-shadow(0 0 16px rgba(16, 185, 129, 0.42));
+    transform: translateY(-10px) scale(1.04);
+    opacity: 1;
+    filter: drop-shadow(0 22px 32px rgba(7, 28, 23, 0.4)) drop-shadow(0 0 18px rgba(0, 200, 120, 0.52));
   }
   100% {
     transform: translateY(0px) scale(1);
-    filter: drop-shadow(0 14px 22px rgba(8, 76, 45, 0.22));
-  }
-}
-
-@keyframes genesis-companion-think {
-  0% {
-    transform: translateY(-2px) rotate(-1deg);
-    filter: drop-shadow(0 14px 22px rgba(8, 76, 45, 0.24)) drop-shadow(0 0 8px rgba(16, 185, 129, 0.25));
-  }
-  100% {
-    transform: translateY(-5px) rotate(1.2deg);
-    filter: drop-shadow(0 18px 28px rgba(8, 76, 45, 0.34)) drop-shadow(0 0 18px rgba(52, 211, 153, 0.55));
-  }
-}
-
-@keyframes genesis-aura-think {
-  0% {
-    opacity: 0.55;
-    transform: scale(0.95);
-  }
-  100% {
     opacity: 1;
-    transform: scale(1.1);
   }
 }
 
-@keyframes genesis-companion-respond {
+@keyframes genesis-v2-think {
+  0% {
+    transform: translateY(-3px) scale(1.01);
+    filter: drop-shadow(0 16px 26px rgba(7, 28, 23, 0.32)) drop-shadow(0 0 10px rgba(0, 200, 120, 0.3));
+  }
+  100% {
+    transform: translateY(-7px) scale(1.025);
+    filter: drop-shadow(0 20px 30px rgba(7, 28, 23, 0.4)) drop-shadow(0 0 20px rgba(0, 200, 120, 0.6));
+  }
+}
+
+@keyframes genesis-v2-respond {
   0% {
     transform: translateY(-3px) scale(1.01);
   }
   40% {
-    transform: translateY(-7px) scale(1.03);
-    filter: drop-shadow(0 18px 28px rgba(8, 76, 45, 0.32)) drop-shadow(0 0 14px rgba(16, 185, 129, 0.45));
+    transform: translateY(-8px) scale(1.03);
+    filter: drop-shadow(0 20px 30px rgba(7, 28, 23, 0.38)) drop-shadow(0 0 16px rgba(0, 200, 120, 0.48));
   }
   100% {
     transform: translateY(0px) scale(1);
   }
 }
 
-@keyframes genesis-companion-happy {
+@keyframes genesis-v2-standby {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  30% {
-    transform: translateY(-9px) rotate(-1.5deg) scale(1.03);
-    filter: drop-shadow(0 20px 30px rgba(8, 76, 45, 0.32)) drop-shadow(0 0 18px rgba(163, 230, 53, 0.48));
-  }
-  65% {
-    transform: translateY(-4px) rotate(1.5deg) scale(1.01);
-  }
-}
-
-@keyframes genesis-companion-sleep {
-  0%, 100% {
-    transform: translateY(6px) scale(0.96);
+    transform: translateY(5px) scale(0.96);
   }
   50% {
-    transform: translateY(8px) scale(0.955);
+    transform: translateY(7px) scale(0.955);
   }
 }
 
-@keyframes genesis-companion-wake {
+@keyframes genesis-v2-wake {
   0% {
-    transform: translateY(7px) scale(0.95);
-    filter: brightness(0.9);
+    transform: translateY(6px) scale(0.95);
+    opacity: 0.78;
   }
   60% {
     transform: translateY(-6px) scale(1.03);
-    filter: drop-shadow(0 16px 26px rgba(8, 76, 45, 0.32)) drop-shadow(0 0 16px rgba(16, 185, 129, 0.45));
+    opacity: 1;
   }
   100% {
     transform: translateY(0px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes genesis-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes genesis-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+@keyframes genesis-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes genesis-radial-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes genesis-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes genesis-msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .genesis-companion-art,
-  .genesis-companion-aura {
+  .genesis-platform-ring,
+  .genesis-particle,
+  .genesis-emblem-orbit,
+  .genesis-radial-lines,
+  .genesis-light-sweep,
+  .genesis-wave-bar,
+  .genesis-panel-reveal,
+  .genesis-msg-in {
     animation: none !important;
     transition: none !important;
-    transform: none !important;
   }
 }

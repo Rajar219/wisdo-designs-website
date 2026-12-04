@@ -1,19 +1,19 @@
 export type CompanionAnimationState =
   | "idle"
-  | "greeting"
+  | "hover"
+  | "activation"
   | "listening"
   | "thinking"
   | "responding"
-  | "happy"
-  | "sleep"
+  | "standby"
   | "wake-up";
 
 const ROUTE_REACTIONS: Readonly<Record<string, CompanionAnimationState>> = {
-  greeting: "greeting",
-  thanks: "happy",
-  social: "happy",
-  math: "happy",
-  language: "happy",
+  greeting: "activation",
+  thanks: "responding",
+  social: "responding",
+  math: "responding",
+  language: "responding",
   service: "responding",
   requirement: "responding",
   company_knowledge: "responding",
@@ -26,29 +26,32 @@ const ROUTE_REACTIONS: Readonly<Record<string, CompanionAnimationState>> = {
   knowledge_unavailable: "idle",
   unknown_fallback: "idle",
   privacy: "idle",
-  closing: "sleep",
+  closing: "standby",
 };
 
 export interface CompanionControllerOptions {
-  sleepAfterMs?: number;
+  standbyAfterMs?: number;
   onStateChange: (state: CompanionAnimationState) => void;
 }
 
 export class GenesisCompanionController {
   private state: CompanionAnimationState = "idle";
-  private sleepTimer: ReturnType<typeof setTimeout> | null = null;
+  private standbyTimer: ReturnType<typeof setTimeout> | null = null;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
   private paused = false;
   private reducedMotion = false;
   private disposed = false;
-  private readonly sleepAfterMs: number;
+  private readonly standbyAfterMs: number;
   private readonly onStateChange: (state: CompanionAnimationState) => void;
 
-  constructor({ sleepAfterMs = 25000, onStateChange }: CompanionControllerOptions) {
-    this.sleepAfterMs = sleepAfterMs;
+  constructor({
+    standbyAfterMs = 28000,
+    onStateChange,
+  }: CompanionControllerOptions) {
+    this.standbyAfterMs = standbyAfterMs;
     this.onStateChange = onStateChange;
     this.onStateChange(this.state);
-    this.scheduleSleep();
+    this.scheduleStandby();
   }
 
   get currentState(): CompanionAnimationState {
@@ -56,9 +59,9 @@ export class GenesisCompanionController {
   }
 
   private clearTimers() {
-    if (this.sleepTimer !== null) {
-      clearTimeout(this.sleepTimer);
-      this.sleepTimer = null;
+    if (this.standbyTimer !== null) {
+      clearTimeout(this.standbyTimer);
+      this.standbyTimer = null;
     }
     if (this.settleTimer !== null) {
       clearTimeout(this.settleTimer);
@@ -66,22 +69,30 @@ export class GenesisCompanionController {
     }
   }
 
-  private scheduleSleep() {
-    if (this.sleepTimer !== null) {
-      clearTimeout(this.sleepTimer);
-      this.sleepTimer = null;
+  private scheduleStandby() {
+    if (this.standbyTimer !== null) {
+      clearTimeout(this.standbyTimer);
+      this.standbyTimer = null;
     }
-    if (this.disposed || this.paused || this.state === "sleep" || this.state === "thinking") {
+    if (
+      this.disposed ||
+      this.paused ||
+      this.state === "standby" ||
+      this.state === "thinking"
+    ) {
       return;
     }
-    this.sleepTimer = setTimeout(() => {
+    this.standbyTimer = setTimeout(() => {
       if (!this.disposed && !this.paused && this.state === "idle") {
-        this.transition("sleep");
+        this.transition("standby");
       }
-    }, this.sleepAfterMs);
+    }, this.standbyAfterMs);
   }
 
-  private scheduleSettle(delayMs: number, nextState: CompanionAnimationState = "idle") {
+  private scheduleSettle(
+    delayMs: number,
+    nextState: CompanionAnimationState = "idle"
+  ) {
     if (this.settleTimer !== null) {
       clearTimeout(this.settleTimer);
       this.settleTimer = null;
@@ -102,10 +113,10 @@ export class GenesisCompanionController {
       this.onStateChange(next);
     }
     if (next === "idle") {
-      this.scheduleSleep();
-    } else if (this.sleepTimer !== null) {
-      clearTimeout(this.sleepTimer);
-      this.sleepTimer = null;
+      this.scheduleStandby();
+    } else if (this.standbyTimer !== null) {
+      clearTimeout(this.standbyTimer);
+      this.standbyTimer = null;
     }
   }
 
@@ -114,7 +125,7 @@ export class GenesisCompanionController {
     if (paused) {
       this.clearTimers();
     } else if (this.state === "idle") {
-      this.scheduleSleep();
+      this.scheduleStandby();
     }
   }
 
@@ -122,36 +133,53 @@ export class GenesisCompanionController {
     this.reducedMotion = reduced;
   }
 
-  wakeIfSleeping(target: CompanionAnimationState = "idle") {
-    if (this.state !== "sleep") return;
+  wakeIfStandby(target: CompanionAnimationState = "idle") {
+    if (this.state !== "standby") return;
     this.transition("wake-up");
-    this.scheduleSettle(480, target);
+    this.scheduleSettle(460, target);
+  }
+
+  onHover(active: boolean) {
+    if (this.state === "thinking" || this.state === "activation" || this.state === "responding") {
+      return;
+    }
+    if (active) {
+      this.clearTimers();
+      if (this.state === "standby") {
+        this.transition("wake-up");
+        this.scheduleSettle(380, "hover");
+      } else {
+        this.transition("hover");
+      }
+    } else if (this.state === "hover") {
+      this.transition("idle");
+    }
   }
 
   onOpen() {
     this.clearTimers();
-    if (this.state === "sleep") {
+    if (this.state === "standby") {
       this.transition("wake-up");
-      this.scheduleSettle(420, "greeting");
+      this.scheduleSettle(360, "activation");
       return;
     }
-    this.transition("greeting");
-    this.scheduleSettle(950, "idle");
+    this.transition("activation");
+    this.scheduleSettle(1050, "idle");
   }
 
   onReset() {
     this.clearTimers();
-    this.transition("greeting");
-    this.scheduleSettle(900, "idle");
+    this.transition("activation");
+    this.scheduleSettle(950, "idle");
   }
 
   onDraft(hasText: boolean) {
     if (this.state === "thinking") return;
     if (hasText) {
       this.clearTimers();
-      if (this.state === "sleep") {
+      if (this.state === "standby") {
         this.transition("wake-up");
-        this.scheduleSettle(350, "listening");
+        this.scheduleSettle(320, "listening");
       } else {
         this.transition("listening");
       }
@@ -169,26 +197,14 @@ export class GenesisCompanionController {
     this.clearTimers();
     const mapped = ROUTE_REACTIONS[route] ?? "responding";
 
-    if (mapped === "sleep") {
+    if (mapped === "standby") {
       this.transition("responding");
-      this.scheduleSettle(800, "sleep");
-      return;
-    }
-
-    if (mapped === "happy") {
-      this.transition("responding");
-      this.scheduleSettle(550, "happy");
-      // Return from happy to idle after brief celebration
-      setTimeout(() => {
-        if (!this.disposed && this.state === "happy") {
-          this.transition("idle");
-        }
-      }, this.reducedMotion ? 200 : 1900);
+      this.scheduleSettle(850, "standby");
       return;
     }
 
     this.transition("responding");
-    this.scheduleSettle(950, mapped === "listening" ? "listening" : "idle");
+    this.scheduleSettle(980, mapped === "listening" ? "listening" : "idle");
   }
 
   onMinimize() {
