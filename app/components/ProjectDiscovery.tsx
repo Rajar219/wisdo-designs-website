@@ -183,6 +183,12 @@ const STEPS = [
 ];
 
 import { detectJobSeekingIntent, HIRING_BLOCKED_MESSAGE } from "../lib/hiring-blocker";
+import {
+  detectSuspiciousContent,
+  LINK_POLICY_REJECT_MESSAGE,
+  detectAcademicWorkRequest,
+  ACADEMIC_WORK_BLOCKED_MESSAGE,
+} from "../lib/security";
 
 const OFFICIAL_EMAIL = "wisdotech1@gmail.com";
 const OFFICIAL_WHATSAPP_NUMBER = "919787362199";
@@ -427,7 +433,38 @@ Email Address: ${email.trim() || "Not provided"}`;
       return false;
     }
 
-    // 2. Validate required project & contact fields
+    // 2. Academic Integrity Check (disallows ghostwriting or completing academic assignments/homework)
+    const combinedAcademicText = [communityMessage, objective, additionalRequirements].filter(Boolean).join(" ");
+    if (detectAcademicWorkRequest(combinedAcademicText)) {
+      setJobBlockNotice(ACADEMIC_WORK_BLOCKED_MESSAGE);
+      if (typeof window !== "undefined") {
+        document.getElementById("interactive-form-top")?.scrollIntoView({ behavior: "smooth" });
+      }
+      return false;
+    }
+
+    // 3. Link Policy & Phishing Interceptor
+    // Visitors are required to describe reference requirements without external web links
+    const textFieldsToCheck = [
+      { label: "Objective", val: objective },
+      { label: "Additional Requirements", val: additionalRequirements },
+      { label: "Community Message", val: communityMessage },
+      { label: "Organization", val: organization },
+      { label: "Name", val: name },
+    ];
+
+    for (const f of textFieldsToCheck) {
+      const check = detectSuspiciousContent(f.val);
+      if (check.isSuspicious) {
+        setJobBlockNotice(check.reason || LINK_POLICY_REJECT_MESSAGE);
+        if (typeof window !== "undefined") {
+          document.getElementById("interactive-form-top")?.scrollIntoView({ behavior: "smooth" });
+        }
+        return false;
+      }
+    }
+
+    // 3. Validate required project & contact fields
     const errors: Record<string, string> = {};
 
     if (selectedServices.length === 0) {
@@ -1489,15 +1526,23 @@ Email Address: ${email.trim() || "Not provided"}`;
                         setAdditionalRequirements(e.target.value);
                         setJobBlockNotice("");
                       }}
-                      placeholder="e.g. Target launch date, reference website link, specific platform..."
+                      placeholder="e.g. Target launch date, preferred platform, design style description..."
                       className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200/90 rounded-xl text-slate-900 text-sm sm:text-base focus:bg-white focus:outline-hidden focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                     />
+                    <p className="text-[11px] text-slate-400 mt-1">For security, please describe reference designs in text without external links.</p>
                   </div>
 
                   {/* Privacy Reassurance Note */}
-                  <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 flex items-center gap-3 text-xs sm:text-sm text-emerald-900 mb-6">
-                    <ShieldCheck className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                    <span>Your details are used only to respond to your enquiry. No spam or marketing lists.</span>
+                  <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-emerald-900 mb-6">
+                    <div className="flex items-center gap-2.5">
+                      <ShieldCheck className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
+                      <span>Your details are used only to respond to your enquiry. No spam or marketing lists.</span>
+                    </div>
+                    <div className="flex items-center gap-2 font-semibold text-emerald-800 text-xs shrink-0">
+                      <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
+                      <span>&middot;</span>
+                      <Link href="/terms-of-service" className="hover:underline">Terms</Link>
+                    </div>
                   </div>
 
                   {/* Stage 4 Navigation & Action Buttons */}

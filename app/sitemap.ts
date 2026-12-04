@@ -18,7 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/quote", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
+    { url: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
     { url: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
+    { url: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" as const },
   ];
 
   const staticSitemap = staticRoutes.map((route) => ({

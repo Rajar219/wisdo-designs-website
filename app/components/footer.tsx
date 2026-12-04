@@ -91,8 +91,8 @@ export default function Footer() {
             © {new Date().getFullYear()} Wisdo Tech. All rights reserved.
           </p>
           <div className="flex gap-8 text-sm text-slate-500 font-medium">
-            <Link href="/privacy" className="hover:text-emerald-600 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-emerald-600 transition-colors">Terms of Service</Link>
+            <Link href="/privacy-policy" className="hover:text-emerald-600 transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-emerald-600 transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

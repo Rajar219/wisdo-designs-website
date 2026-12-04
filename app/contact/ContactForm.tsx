@@ -3,6 +3,7 @@
 import React, { useState, Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Mail,
   MessageCircle,
@@ -18,10 +19,13 @@ import {
 import { submitContactForm } from "../actions/contact";
 import { ContactFormData } from "../lib/schemas";
 import { trackEvent } from "../lib/analytics";
-import { detectJobSeekingIntent, HIRING_BLOCKED_MESSAGE } from "../lib/hiring-blocker";
+import {
+  validateEnquirySecurity,
+  buildSafeWhatsAppUrl,
+  buildSafeGmailComposeUrl,
+  OFFICIAL_EMAIL,
+} from "../lib/security";
 
-const OFFICIAL_EMAIL = "wisdotech1@gmail.com";
-const OFFICIAL_WHATSAPP_NUMBER = "919787362199";
 
 function ContactFormContent() {
   const searchParams = useSearchParams();
@@ -169,9 +173,19 @@ function ContactFormContent() {
     const isValid = validateForm();
     if (!isValid) return;
 
-    // Check for employment / job-seeking intent
-    if (detectJobSeekingIntent([formData.message, formData.name, formData.businessName])) {
-      setJobBlockNotice(HIRING_BLOCKED_MESSAGE);
+    // Security validation (job-application interceptor & link/phishing policy)
+    const securityCheck = validateEnquirySecurity({
+      name: formData.name,
+      business: formData.businessName,
+      phone: formData.phone,
+      email: formData.email,
+      service: formData.serviceRequired,
+      budget: formData.budgetRange,
+      message: formData.message,
+    });
+
+    if (!securityCheck.valid) {
+      setJobBlockNotice(securityCheck.error || "Submission blocked by security policy.");
       return;
     }
 
@@ -181,27 +195,17 @@ function ContactFormContent() {
       // Capture lead in CRM
       await submitContactForm(formData);
 
-      // Open Gmail Compose with verified enquiry draft
-      const subject = `Consultation Request — ${formData.name.trim()} | WISDO TECH`;
-      const bodyLines = [
-        "New Consultation Request — WISDO TECH",
-        "",
-        `Client Name: ${formData.name.trim()}`,
-        `Business / Organisation: ${formData.businessName?.trim() || "Not provided"}`,
-        `Service Required: ${formData.serviceRequired}`,
-        `Budget Range: ${formData.budgetRange?.trim() || "Not specified"}`,
-        `Preferred Contact Method: ${formData.preferredContact}`,
-        `Phone / WhatsApp: ${formData.phone.trim()}`,
-        `Email Address: ${formData.email.trim()}`,
-        "",
-        "Project Description:",
-        formData.message.trim(),
-      ];
-      const body = bodyLines.join("\n");
+      // Open Gmail Compose with canonical, validated enquiry draft
+      const gmailUrl = buildSafeGmailComposeUrl({
+        name: securityCheck.sanitized.name,
+        business: securityCheck.sanitized.business,
+        service: securityCheck.sanitized.service,
+        budget: securityCheck.sanitized.budget,
+        phone: securityCheck.sanitized.phone,
+        email: securityCheck.sanitized.email,
+        message: securityCheck.sanitized.message,
+      });
 
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-        OFFICIAL_EMAIL
-      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(gmailUrl, "_blank");
 
       trackEvent("contact_form_submit", {
@@ -241,32 +245,32 @@ function ContactFormContent() {
       return;
     }
 
-    // Check for employment / job-seeking intent
-    if (detectJobSeekingIntent([formData.message, formData.name, formData.businessName])) {
-      setJobBlockNotice(HIRING_BLOCKED_MESSAGE);
+    // Security validation (job-application interceptor & link/phishing policy)
+    const securityCheck = validateEnquirySecurity({
+      name: formData.name,
+      business: formData.businessName,
+      phone: formData.phone,
+      email: formData.email,
+      service: formData.serviceRequired,
+      budget: formData.budgetRange,
+      message: formData.message,
+    });
+
+    if (!securityCheck.valid) {
+      setJobBlockNotice(securityCheck.error || "Submission blocked by security policy.");
       return;
     }
 
-    // Format friendly prefilled message
-    const lines = [
-      "Hi WISDO TECH, I would like to request a consultation.",
-      "",
-      `*Client Name:* ${formData.name.trim()}`,
-      formData.businessName?.trim()
-        ? `*Business / Organisation:* ${formData.businessName.trim()}`
-        : null,
-      `*Selected Service:* ${formData.serviceRequired}`,
-      formData.budgetRange?.trim() ? `*Budget Range:* ${formData.budgetRange.trim()}` : null,
-      `*Preferred Contact:* ${formData.preferredContact}`,
-      `*Phone:* ${formData.phone.trim()}`,
-      `*Email:* ${formData.email.trim()}`,
-      "",
-      "*Project Description:*",
-      formData.message.trim(),
-    ].filter(Boolean);
+    const url = buildSafeWhatsAppUrl({
+      name: securityCheck.sanitized.name,
+      business: securityCheck.sanitized.business,
+      service: securityCheck.sanitized.service,
+      budget: securityCheck.sanitized.budget,
+      phone: securityCheck.sanitized.phone,
+      email: securityCheck.sanitized.email,
+      message: securityCheck.sanitized.message,
+    });
 
-    const text = lines.join("\n");
-    const url = `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank");
 
     // Capture lead in CRM
@@ -317,69 +321,124 @@ function ContactFormContent() {
       {/* Two-Column Contact Section */}
       <section className="pb-16 sm:pb-24 lg:pb-48 px-4 sm:px-6 lg:px-8 relative z-10 w-full overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-16 items-start w-full">
-          {/* Left Column: Contact Info */}
+          {/* Left Column: Tamil Nadu-Inspired Contact Information Card */}
           <div
             style={{ animationDelay: "100ms", animationFillMode: "both" }}
             className="lg:col-span-2 space-y-6 sm:space-y-8 animate-fade-in-up min-w-0 w-full"
           >
-            <div className="bg-white rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 lg:p-10 border border-slate-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.03)] space-y-6 sm:space-y-10 text-center lg:text-left min-w-0 w-full">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
-                  Contact Information
-                </h2>
-                <p className="text-sm sm:text-base text-slate-500 font-medium">
-                  Reach out directly via email or our dedicated business WhatsApp.
-                </p>
+            <div className="relative overflow-hidden bg-gradient-to-b from-white via-emerald-50/30 to-emerald-50/70 rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 lg:p-9 border border-emerald-100/90 shadow-[0_20px_50px_-15px_rgba(5,150,105,0.08)] text-left min-w-0 w-full flex flex-col justify-between">
+              {/* Authentic Tamil Nadu Temple & Coastal Landscape Artwork */}
+              <div
+                aria-hidden="true"
+                className="absolute right-0 bottom-0 w-full sm:w-[94%] h-[68%] sm:h-[62%] pointer-events-none select-none overflow-hidden rounded-b-2xl sm:rounded-b-[2rem]"
+              >
+                <Image
+                  src="/tamil-nadu-contact-panel.jpg"
+                  alt="Traditional Dravidian Temple Gopuram and Tamil Nadu Coastal Landscape"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover object-bottom sm:object-right-bottom opacity-55 mix-blend-multiply transition-opacity duration-300"
+                  priority
+                />
+                {/* Soft atmospheric gradient overlays so text above remains completely crisp and readable */}
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-50/50 via-white/60 to-white" />
+                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/50 to-transparent" />
               </div>
 
-              <div className="space-y-6 lg:space-y-6">
-                <a
-                  href={`mailto:${OFFICIAL_EMAIL}`}
-                  className="flex flex-col lg:flex-row items-center lg:items-start gap-3 sm:gap-4 group min-w-0"
-                >
-                  <div className="w-12 h-12 lg:w-12 lg:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                    <Mail className="w-5 h-5" />
+              {/* Content Header & Direct Channels */}
+              <div className="relative z-10 space-y-6">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-900 text-[11px] font-bold tracking-wider uppercase mb-3 shadow-2xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                    Tamil Nadu &middot; Puducherry
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 text-opacity-60 uppercase tracking-widest mb-1">
-                      Email Us
-                    </h3>
-                    <p className="text-base sm:text-lg font-bold text-slate-800 group-hover:text-emerald-600 transition-colors break-all sm:break-normal">
-                      {OFFICIAL_EMAIL}
-                    </p>
-                  </div>
-                </a>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                    Connect With Our Team
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
+                    Direct technical consultation for custom software architecture, business websites, and tailored digital solutions.
+                  </p>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={handleChatWhatsApp}
-                  className="w-full text-left flex flex-col lg:flex-row items-center lg:items-start gap-3 sm:gap-4 group min-w-0 cursor-pointer"
-                >
-                  <div className="w-12 h-12 lg:w-12 lg:h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                    <MessageCircle className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 text-opacity-60 uppercase tracking-widest mb-1">
-                      WhatsApp Response
-                    </h3>
-                    <p className="text-base sm:text-lg font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
-                      +91 9787362199
-                    </p>
-                  </div>
-                </button>
+                <div className="space-y-4 pt-1">
+                  {/* Official Email */}
+                  <a
+                    href={`mailto:${OFFICIAL_EMAIL}`}
+                    className="p-4 sm:p-4.5 rounded-2xl bg-white/90 hover:bg-white border border-emerald-100/90 hover:border-emerald-300 transition-all duration-300 flex items-start gap-3.5 group shadow-[0_4px_20px_-4px_rgba(5,150,105,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(5,150,105,0.12)] block backdrop-blur-md"
+                  >
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 border border-emerald-200/60 shadow-2xs mt-0.5">
+                      <Mail className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                        Official Business Email
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors break-all sm:break-normal">
+                        {OFFICIAL_EMAIL}
+                      </p>
+                      <span className="text-xs text-slate-500 font-medium mt-0.5 block">
+                        Direct response within 2–4 hours
+                      </span>
+                    </div>
+                  </a>
 
-                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 sm:gap-4 group min-w-0">
-                  <div className="w-12 h-12 lg:w-12 lg:h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-                    <MapPin className="w-5 h-5" />
+                  {/* Official WhatsApp */}
+                  <button
+                    type="button"
+                    onClick={handleChatWhatsApp}
+                    className="w-full text-left p-4 sm:p-4.5 rounded-2xl bg-white/90 hover:bg-white border border-emerald-100/90 hover:border-emerald-300 transition-all duration-300 flex items-start gap-3.5 group shadow-[0_4px_20px_-4px_rgba(5,150,105,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(5,150,105,0.12)] cursor-pointer backdrop-blur-md"
+                  >
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 border border-emerald-200/60 shadow-2xs mt-0.5">
+                      <MessageCircle className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                        Official WhatsApp Response
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        +91 9787362199
+                      </p>
+                      <span className="text-xs text-slate-500 font-medium mt-0.5 block">
+                        Quick enquiry &amp; project consultation
+                      </span>
+                    </div>
+                  </button>
+
+                  {/* Location */}
+                  <div className="p-4 sm:p-4.5 rounded-2xl bg-white/90 border border-emerald-100/90 flex items-start gap-3.5 shadow-[0_4px_20px_-4px_rgba(5,150,105,0.06)] backdrop-blur-md">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-200/60 shadow-2xs mt-0.5">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                        Location &middot; Service Coverage
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-slate-900">
+                        Tamil Nadu, Puducherry
+                      </p>
+                      <span className="text-xs text-slate-500 font-medium mt-0.5 block">
+                        Serving ambitious businesses across South India &amp; globally
+                      </span>
+                    </div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 text-opacity-60 uppercase tracking-widest mb-1">
-                      Location
-                    </h3>
-                    <p className="text-base sm:text-lg font-bold text-slate-800 group-hover:text-slate-900 transition-colors">
-                      Chennai, India
-                    </p>
+                </div>
+              </div>
+
+              {/* Exact Tamil Slogan: தமிழால் ஒன்றாவோம் */}
+              <div className="relative z-10 pt-5 mt-6 sm:mt-8 border-t border-emerald-200/60">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-emerald-200/90 shadow-[0_8px_30px_-8px_rgba(5,150,105,0.12)]">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                    <span className="text-[10px] sm:text-[11px] font-bold tracking-widest text-emerald-800 uppercase block">
+                      Tamil Cultural Identity &middot; WISDO TECH
+                    </span>
                   </div>
+                  <p className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-emerald-950 font-tamil tracking-wide leading-tight">
+                    தமிழால் ஒன்றாவோம்
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed mt-2">
+                    Proudly rooted in Tamil Nadu, engineering world-class digital architecture for businesses across Tamil Nadu, Puducherry, and globally.
+                  </p>
                 </div>
               </div>
             </div>
@@ -390,20 +449,23 @@ function ContactFormContent() {
             style={{ animationDelay: "200ms", animationFillMode: "both" }}
             className="lg:col-span-3 animate-fade-in-up min-w-0 w-full"
           >
-            <div className="bg-white rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 md:p-12 border border-slate-100 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.05)] relative overflow-hidden min-w-0 w-full">
+            <div className="bg-white rounded-2xl sm:rounded-[2rem] p-6 sm:p-9 md:p-12 border border-slate-200/80 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.06)] relative overflow-hidden min-w-0 w-full">
               <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-emerald-50/50 rounded-bl-full -z-10" />
 
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2 text-center sm:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-bold tracking-wider uppercase mb-3 shadow-2xs">
+                Consultation &amp; Project Enquiry
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2 text-left">
                 Send us a message
               </h2>
-              <p className="text-sm sm:text-base text-slate-500 mb-6 text-center sm:text-left">
-                Tell us what you&apos;re trying to build. We&apos;ll help you identify the right digital solution.
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 text-left">
+                Tell us what you&apos;re trying to build. We&apos;ll help you identify the right digital solution and provide honest technical guidance.
               </p>
 
               {/* Interactive Project Discovery Banner */}
               <Link
                 href={quotePrefillUrl}
-                className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border border-emerald-200/80 flex items-center justify-between gap-3 group transition-all hover:border-emerald-400 hover:shadow-xs"
+                className="mb-6 p-4 sm:p-4.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50/60 to-emerald-50 border border-emerald-200/90 flex items-center justify-between gap-3 group transition-all duration-200 hover:border-emerald-400 hover:shadow-xs"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
@@ -501,7 +563,7 @@ function ContactFormContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="name"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Full Name <span className="text-emerald-600">*</span>
@@ -515,11 +577,11 @@ function ContactFormContent() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Rahul Sharma"
-                      className={`w-full bg-slate-50 border ${
+                      className={`w-full bg-slate-50/70 hover:bg-white focus:bg-white border ${
                         hasError("name")
-                          ? "border-red-500 ring-2 ring-red-500/20"
-                          : "border-slate-200 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
-                      } rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none transition-all`}
+                          ? "border-red-400 ring-2 ring-red-500/20 bg-red-50/20"
+                          : "border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15"
+                      } rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs`}
                     />
                     {hasError("name") && (
                       <p className="text-red-500 text-xs font-semibold">{getErrorMessage("name")}</p>
@@ -529,7 +591,7 @@ function ContactFormContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="businessName"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Business / Organisation{" "}
@@ -543,7 +605,7 @@ function ContactFormContent() {
                       value={formData.businessName}
                       onChange={handleChange}
                       placeholder="e.g. Sharma Traders / Clinic"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+                      className="w-full bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs"
                     />
                   </div>
                 </div>
@@ -553,7 +615,7 @@ function ContactFormContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="phone"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Phone / WhatsApp <span className="text-emerald-600">*</span>
@@ -567,11 +629,11 @@ function ContactFormContent() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +91 98765 43210"
-                      className={`w-full bg-slate-50 border ${
+                      className={`w-full bg-slate-50/70 hover:bg-white focus:bg-white border ${
                         hasError("phone")
-                          ? "border-red-500 ring-2 ring-red-500/20"
-                          : "border-slate-200 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
-                      } rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none transition-all`}
+                          ? "border-red-400 ring-2 ring-red-500/20 bg-red-50/20"
+                          : "border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15"
+                      } rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs`}
                     />
                     {hasError("phone") && (
                       <p className="text-red-500 text-xs font-semibold">{getErrorMessage("phone")}</p>
@@ -581,7 +643,7 @@ function ContactFormContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="email"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Email Address <span className="text-emerald-600">*</span>
@@ -595,11 +657,11 @@ function ContactFormContent() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. rahul@example.com"
-                      className={`w-full bg-slate-50 border ${
+                      className={`w-full bg-slate-50/70 hover:bg-white focus:bg-white border ${
                         hasError("email")
-                          ? "border-red-500 ring-2 ring-red-500/20"
-                          : "border-slate-200 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
-                      } rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none transition-all`}
+                          ? "border-red-400 ring-2 ring-red-500/20 bg-red-50/20"
+                          : "border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15"
+                      } rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs`}
                     />
                     {hasError("email") && (
                       <p className="text-red-500 text-xs font-semibold">{getErrorMessage("email")}</p>
@@ -612,49 +674,63 @@ function ContactFormContent() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="serviceRequired"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Service Required <span className="text-emerald-600">*</span>
                       </span>
                     </label>
-                    <select
-                      id="serviceRequired"
-                      name="serviceRequired"
-                      value={formData.serviceRequired}
-                      onChange={handleChange}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all appearance-none cursor-pointer"
-                    >
-                      <option value="Software Development">Software Development</option>
-                      <option value="Website Development">Website Development</option>
-                      <option value="Designing">Designing (UI/UX &amp; Branding)</option>
-                      <option value="Digital Marketing">Digital Marketing &amp; SEO</option>
-                      <option value="Custom Technology Solutions">Custom Technology Solutions</option>
-                      <option value="Other">Other / General Consultation</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        id="serviceRequired"
+                        name="serviceRequired"
+                        value={formData.serviceRequired}
+                        onChange={handleChange}
+                        className="w-full bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base focus:outline-none transition-all duration-200 shadow-2xs appearance-none cursor-pointer pr-10"
+                      >
+                        <option value="Software Development">Software Development</option>
+                        <option value="Website Development">Website Development</option>
+                        <option value="Designing">Designing (UI/UX &amp; Branding)</option>
+                        <option value="Digital Marketing">Digital Marketing &amp; SEO</option>
+                        <option value="Custom Technology Solutions">Custom Technology Solutions</option>
+                        <option value="Other">Other / General Consultation</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="preferredContact"
-                      className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                      className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                     >
                       <span>
                         Preferred Contact Method{" "}
                         <span className="text-slate-400 font-normal text-xs">(optional)</span>
                       </span>
                     </label>
-                    <select
-                      id="preferredContact"
-                      name="preferredContact"
-                      value={formData.preferredContact}
-                      onChange={handleChange}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all appearance-none cursor-pointer"
-                    >
-                      <option value="Email">Email</option>
-                      <option value="WhatsApp">WhatsApp</option>
-                      <option value="Phone">Phone</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        id="preferredContact"
+                        name="preferredContact"
+                        value={formData.preferredContact}
+                        onChange={handleChange}
+                        className="w-full bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base focus:outline-none transition-all duration-200 shadow-2xs appearance-none cursor-pointer pr-10"
+                      >
+                        <option value="Email">Email</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Phone">Phone</option>
+                      </select>
+                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -662,7 +738,7 @@ function ContactFormContent() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="budgetRange"
-                    className="text-xs sm:text-sm font-bold text-slate-700 flex justify-between"
+                    className="text-xs sm:text-sm font-bold text-slate-800 flex justify-between"
                   >
                     <span>
                       Budget Range{" "}
@@ -676,14 +752,14 @@ function ContactFormContent() {
                     value={formData.budgetRange}
                     onChange={handleChange}
                     placeholder="e.g. ₹2,000–₹10,000, ₹25,000+, or Community Support"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+                    className="w-full bg-slate-50/70 hover:bg-white focus:bg-white border border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs"
                   />
                 </div>
 
                 {/* Row 5: Project Description */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor="message" className="text-xs sm:text-sm font-bold text-slate-700">
+                    <label htmlFor="message" className="text-xs sm:text-sm font-bold text-slate-800">
                       Project Description <span className="text-emerald-600">*</span>
                     </label>
                     <span
@@ -706,11 +782,11 @@ function ContactFormContent() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about your project goals, required features, or specific business requirements..."
-                    className={`w-full bg-slate-50 border ${
+                    className={`w-full bg-slate-50/70 hover:bg-white focus:bg-white border ${
                       hasError("message")
-                        ? "border-red-500 ring-2 ring-red-500/20"
-                        : "border-slate-200 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
-                    } rounded-xl px-4 py-3 text-slate-900 text-sm sm:text-base focus:outline-none transition-all resize-none`}
+                        ? "border-red-400 ring-2 ring-red-500/20 bg-red-50/20"
+                        : "border-slate-200/90 hover:border-emerald-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15"
+                    } rounded-xl px-4.5 py-3.5 text-slate-900 text-sm sm:text-base placeholder:text-slate-400 focus:outline-none transition-all duration-200 shadow-2xs resize-none`}
                   />
                   {hasError("message") && (
                     <p className="text-red-500 text-xs font-semibold">
@@ -719,42 +795,50 @@ function ContactFormContent() {
                   )}
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-3 w-full">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full sm:flex-1 bg-slate-900 text-white font-bold text-sm sm:text-base px-5 sm:px-8 py-3.5 sm:py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-600 active:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-300 shadow-md shadow-slate-900/10 hover:shadow-emerald-500/20 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                        <span>Preparing Consultation...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Request a Consultation</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
+                {/* Clear Visual Separation: Action Buttons */}
+                <div className="pt-6 sm:pt-7 mt-4 border-t border-slate-100 space-y-4">
+                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full sm:flex-1 bg-slate-900 hover:bg-emerald-600 active:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-200 shadow-md shadow-slate-900/10 hover:shadow-emerald-600/25 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <span>Preparing Consultation...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Request a Consultation</span>
+                          <Send className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleChatWhatsApp}
-                    className="w-full sm:flex-1 bg-emerald-50 text-emerald-700 font-bold text-sm sm:text-base px-5 sm:px-8 py-3.5 sm:py-4 rounded-xl flex items-center justify-center gap-2 border border-emerald-300 hover:bg-emerald-600 hover:text-white active:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-300 shadow-sm cursor-pointer group"
-                  >
-                    <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:text-white transition-colors" />
-                    <span>Chat on WhatsApp</span>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      onClick={handleChatWhatsApp}
+                      className="w-full sm:flex-1 bg-emerald-50/80 hover:bg-emerald-600 text-emerald-800 hover:text-white active:bg-emerald-700 font-bold text-sm sm:text-base px-6 py-4 rounded-xl flex items-center justify-center gap-2.5 border-2 border-emerald-300 hover:border-emerald-600 transition-all duration-200 shadow-2xs hover:shadow-md cursor-pointer group focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                    >
+                      <MessageCircle className="w-5 h-5 text-emerald-600 group-hover:text-white transition-colors" />
+                      <span>Chat on WhatsApp</span>
+                    </button>
+                  </div>
 
-                {/* Privacy & Direct Response Reassurance */}
-                <div className="pt-2 text-center text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                  <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>
-                    Your details are kept strictly confidential and used solely to evaluate your project consultation.
-                  </span>
+                  {/* Privacy & Direct Response Reassurance */}
+                  <div className="pt-2 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-center gap-1.5 font-medium">
+                    <div className="flex items-center gap-1.5">
+                      <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span>Your details are kept strictly confidential for project consultation.</span>
+                    </div>
+                    <span className="hidden sm:inline">&middot;</span>
+                    <div className="flex items-center gap-2">
+                      <Link href="/privacy-policy" className="hover:text-emerald-700 underline underline-offset-2">Privacy Policy</Link>
+                      <span>&middot;</span>
+                      <Link href="/terms-of-service" className="hover:text-emerald-700 underline underline-offset-2">Terms</Link>
+                    </div>
+                  </div>
                 </div>
               </form>
             </div>
