@@ -353,7 +353,7 @@ export default function GenesisChatbotWidget() {
                 </span>
               </div>
               <p className="text-[10px] font-medium text-[#4c6659] leading-tight">
-                Your digital companion · {STATE_LABELS[companionState]}
+                Public Beta · {STATE_LABELS[companionState]}
               </p>
             </div>
           </div>
@@ -381,9 +381,14 @@ export default function GenesisChatbotWidget() {
                   />
                 )}
                 <div className="min-w-0">
-                  <h2 className="text-[13px] sm:text-sm font-bold tracking-wide text-white leading-tight">
-                    GENESIS AI
-                  </h2>
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="text-[13px] sm:text-sm font-bold tracking-wide text-white leading-tight">
+                      GENESIS AI
+                    </h2>
+                    <span className="px-1.5 py-0.5 rounded-full bg-[#c6e58b]/20 border border-[#c6e58b]/45 text-[9.5px] font-semibold tracking-wide text-[#e4f7c5] leading-none whitespace-nowrap">
+                      Public Beta
+                    </span>
+                  </div>
                   <p className="text-[10.5px] sm:text-[11px] text-[#d0ded5] whitespace-nowrap leading-tight">
                     Your digital companion
                   </p>
@@ -438,6 +443,12 @@ export default function GenesisChatbotWidget() {
                 </button>
               </div>
             </header>
+
+            {/* Compact Public Beta Scope & Limitations Notice */}
+            <div className="shrink-0 px-3.5 py-1.5 bg-[#eef7f0] border-b border-[#d1dfd4] text-[10.5px] leading-snug text-[#274b39]">
+              <span className="font-semibold text-[#084c2d]">Public Beta:</span>{" "}
+              Helps with WISDO TECH services, scoping, pricing, timelines &amp; contact (EN / தமிழ் / Tanglish). No live web search; personal details stay session-only.
+            </div>
 
             {/* Single Scrollable Transcript (No nested scrollbars) */}
             <div
@@ -565,7 +576,7 @@ export default function GenesisChatbotWidget() {
               <footer className="mt-1.5 flex items-center justify-between text-[11px] text-[#4c6659] px-0.5">
                 <span>Powered by WISDO</span>
                 <span className="text-[10px] text-[#668073]">
-                  Session-only chat
+                  Public Beta · Session-only
                 </span>
               </footer>
             </div>
@@ -624,6 +635,9 @@ export default function GenesisChatbotWidget() {
             />
             <span className="text-[11px] font-bold tracking-wide text-[#084c2d]">
               GENESIS AI
+            </span>
+            <span className="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#084c2d]/10 text-[#084c2d]">
+              Public Beta
             </span>
           </span>
         </button>

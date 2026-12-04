@@ -171,9 +171,9 @@ const inviteQuestion = {
     tanglish: "Kandippa, unga kelvi enna?",
 };
 const expandedFallback = {
-    en: "I don’t have a reliable answer to that. Could you narrow the question? I can also help with WISDO TECH enquiries.",
-    ta: "அதற்கு என்னிடம் நம்பகமான பதில் இல்லை. கேள்வியை இன்னும் குறிப்பாகக் கேட்கலாமா? WISDO TECH பற்றியும் கேட்கலாம்.",
-    tanglish: "Adhukku reliable answer en kitta illa. Endha detail venum nu konjam sollunga. WISDO TECH pathiyum kekkalaam.",
+    en: "I can’t reliably answer that in Public Beta. I assist with WISDO TECH services, project planning, starter pricing, timelines, and official contact details — how can I help with your project?",
+    ta: "Public Beta-வில் இதற்கு நம்பகமான பதில் என்னிடம் இல்லை. WISDO TECH சேவைகள், திட்ட விவரங்கள், ஆரம்ப விலை, கால அளவு மற்றும் அதிகாரப்பூர்வ தொடர்பு விவரங்களில் நான் உதவ முடியும்.",
+    tanglish: "Public Beta-la idhukku reliable answer en kitta illa. WISDO TECH services, project planning, starter price, timeline, official contact details pathi help pannuven — edhu pathi pesanum?",
 };
 
 export function createTextConversation(assets, { expanded = false, experiment } = {}) {

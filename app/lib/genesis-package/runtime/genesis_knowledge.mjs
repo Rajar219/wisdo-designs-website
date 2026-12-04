@@ -1,10 +1,5 @@
-// Small, offline fact cards. A card is selected by topic and question form.
+// Scoped offline technical cards within Public Beta web/software support.
 const cards = [
-    [/\b(?:photosynthesis)\b|ஒளிச்சேர்க்கை/u, [
-        "Photosynthesis is how plants use light energy to make sugars from water and carbon dioxide. Oxygen is released in the process.",
-        "ஒளிச்சேர்க்கையில் தாவரங்கள் ஒளியின் ஆற்றலைப் பயன்படுத்தி நீரிலிருந்தும் கார்பன் டையாக்சைடிலிருந்தும் சர்க்கரையை உருவாக்குகின்றன. அப்போது ஆக்சிஜன் வெளிப்படுகிறது.",
-        "Photosynthesis-la plants sunlight energy use panni water-um carbon dioxide-um vechu sugar thayaarikkum. Appo oxygen veliyerum.",
-    ]],
     [/\b(?:artificial intelligence|ai)\b|செயற்கை நுண்ணறிவு/u, [
         "Artificial intelligence is a field of computing that builds systems for tasks such as recognizing patterns, understanding language, or making predictions.",
         "முறைமைகளைக் கண்டறிதல், மொழியைப் புரிந்துகொள்ளுதல், கணிப்புகளைச் செய்தல் போன்ற பணிகளுக்கான கணினி அமைப்புகளை உருவாக்கும் துறை செயற்கை நுண்ணறிவு.",
@@ -25,19 +20,6 @@ const cards = [
         "திரைக்கு ஏற்ற இணைய வடிவமைப்பு, கைபேசி முதல் கணினி வரை வெவ்வேறு திரை அளவுகளுக்கு ஏற்ப பக்க அமைப்பை மாற்றுகிறது.",
         "Responsive design-na phone, tablet, computer screen size-ku etha maadhiri website layout adjust aaguradhu.",
     ]],
-    [/\b(?:capital of india|india(?:'s)? capital|india capital)\b|இந்தியாவின் தலைநகர/u, [
-        "The capital of India is New Delhi.", "இந்தியாவின் தலைநகரம் புதுதில்லி.", "India-oda capital New Delhi.",
-    ]],
-    [/\b(?:water cycle)\b|நீர்ச் சுழற்சி/u, [
-        "In the water cycle, water evaporates, condenses into clouds, and returns to the surface as precipitation.",
-        "நீர்ச் சுழற்சியில் நீர் ஆவியாகி, மேகமாகத் திரண்டு, மழை போன்ற வடிவங்களில் மீண்டும் நிலத்துக்குத் திரும்புகிறது.",
-        "Water cycle-la thanni aaviya maari clouds form aagum. Appuram mazhai maadhiri boomikku thirumba varum.",
-    ]],
-    [/\b(?:spaced repetition)\b|இடைவெளி விட்டுப் படித்தல்/u, [
-        "Spaced repetition means reviewing material at intervals. Try recalling the answer before checking it, and revisit difficult items sooner.",
-        "இடைவெளி விட்டுப் படிப்பது என்பது ஒரே பாடத்தைச் சில நாட்கள் இடைவெளியில் மீண்டும் படிப்பது. பதிலைப் பார்ப்பதற்கு முன் நினைவிலிருந்து சொல்லிப் பாருங்கள்.",
-        "Spaced repetition-na ore topic-ai konjam gap vittu revise panradhu. Answer paakuradhukku munnadi nyabagam irundhu solla try pannunga.",
-    ]],
     [/\b(?:version control)\b|பதிப்புக் கட்டுப்பாடு/u, [
         "Version control records changes to files over time. It lets teams compare revisions, work on separate changes, and restore an earlier version.",
         "பதிப்புக் கட்டுப்பாடு கோப்புகளில் செய்த மாற்றங்களைப் பதிவு செய்கிறது. மாற்றங்களை ஒப்பிடவும் முந்தைய பதிப்பை மீட்டெடுக்கவும் அது உதவும்.",
@@ -52,11 +34,6 @@ const cards = [
         "Python is a general-purpose programming language used for automation, data analysis, and applications. Its readable syntax makes it a practical first language to learn.",
         "பைத்தான் ஒரு பொதுப் பயன்பாட்டு நிரலாக்க மொழி. வேலைகளைத் தானியக்கமாக்கவும், தரவைப் பகுப்பாய்வு செய்யவும், செயலிகளை உருவாக்கவும் இதைப் பயன்படுத்துகிறார்கள்.",
         "Python oru general-purpose programming language. Tasks automate panna, data analyze panna, apps build panna use panraanga.",
-    ]],
-    [/\b(?:gravity|gravitational pull)\b|புவியீர்ப்பு/u, [
-        "Gravity is the attraction between masses. Near Earth's surface, gravity pulls objects toward the ground.",
-        "புவியீர்ப்பு என்பது நிறையுள்ள பொருட்களுக்கு இடையிலான ஈர்ப்பு. பூமியின் அருகில் அது பொருட்களை நிலத்தை நோக்கி இழுக்கிறது.",
-        "Gravity-na mass irukkura objects onna onnu attract panradhu. Earth pakkathula indha force objects-ai tharai nokki izhukkum.",
     ]],
     [/\bbackups?\b|காப்புப்பிரதி/u, [
         "A backup is a separate copy you can restore if the original is lost, damaged, or accidentally changed. A backup is only useful if you can actually restore it.",
@@ -105,8 +82,8 @@ const joke = /^(?:tell me (?:a joke|something funny)|got a joke|oru joke sollu(?
 const expression = /^(?:(?:calculate|what is|solve|கணக்கிடு(?:ங்கள்)?|கணக்குப் போடு)\s+)?(-?\d{1,8}(?:\.\d{1,6})?)\s*(\+|-|\*|×|÷|\/|plus|minus|times|multiplied by|divided by)\s*(-?\d{1,8}(?:\.\d{1,6})?)(?:\s*(?:=|enna|என்ன))?$/u;
 const operators = { "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / b };
 const operatorAliases = { plus: "+", minus: "-", times: "*", "multiplied by": "*", "divided by": "/", "×": "*", "÷": "/" };
-const contactRequest = /^(?:(?:what(?:'s|s| is) )?(?:your |unga )?(?:contact(?: number| details)?|phone number|whatsapp number|email address)(?: (?:please|kudu(?:nga)?|sollu(?:nga)?))?|how (?:do|can) i (?:get in touch|contact you)|உங்கள் தொடர்பு எண்|தொடர்பு விவரங்கள்)$/u;
-const servicesRequest = /^(?:what (?:services do you (?:offer|provide)|do you (?:offer|build))|(?:neenga|unga team) enna services? (?:panreenga|panringa|pannuveenga)|என்னென்ன சேவைகள் (?:வழங்குகிறீர்கள்|செய்கிறீர்கள்))$/u;
+const contactRequest = /^(?:(?:what(?:'s|s| is| are) )?(?:the |your |unga )?(?:official )?(?:contact(?: number| details| info)?|phone(?: number)?|whatsapp(?: number)?|email(?: address)?)(?:\s+(?:and|or)\s+(?:email(?: address)?|phone(?: number)?|whatsapp(?: number)?))?(?: (?:please|kudu(?:nga)?|sollu(?:nga)?))?|how (?:do|can) i (?:get in touch|reach|contact)(?: you| wisdo(?: tech)?)?|உங்கள் (?:தொடர்பு எண்|மின்னஞ்சல்|தொடர்பு விவரங்கள்)|தொடர்பு விவரங்கள்|எப்படி தொடர்பு கொள்வது)$/u;
+const servicesRequest = /^(?:what (?:(?:website|software|digital|ai) )?services (?:do you|does wisdo(?: tech)?) (?:offer|provide|build)|what do you (?:offer|build)|(?:neenga|unga team) enna services? (?:panreenga|panringa|pannuveenga)|என்னென்ன சேவைகள் (?:வழங்குகிறீர்கள்|செய்கிறீர்கள்))$/u;
 const businessAiRequest = /^(?:(?:do|can) you (?:use|offer|integrate) (?:ai|artificial intelligence)(?: (?:tools|for business(?:es)?))?|நீங்கள் (?:ai|செயற்கை நுண்ணறிவை) (?:பயன்படுத்துகிறீர்களா|இணைக்க முடியுமா))$/u;
 const asksFirmDate = /\b(?:guarantee|promise|commit to) (?:exactly when|an? (?:exact |fixed |firm )?(?:launch|delivery) (?:date|day))\b|(?:வெளியீட்டு|வழங்கும்) தேதியை உறுதியாக/u;
 const businessAdviceRequest = /^(?:(?:how (?:can|do) i|what can i do to) (?:improve|grow) (?:my|our) (?:small )?business|(?:en|enga) business(?:-a|-ai|-ku)? (?:epdi|eppadi) (?:improve|grow) pannalaam|என் (?:வணிகத்தை|தொழிலை) எப்படி மேம்படுத்தலாம்)$/u;
