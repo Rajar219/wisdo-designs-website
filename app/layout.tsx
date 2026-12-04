@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import GenesisChatbotSlot from "./components/GenesisChatbotSlot";
 import { Metadata } from "next";
 import { Outfit, Orbitron } from "next/font/google";
 
@@ -175,6 +176,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        <GenesisChatbotSlot />
       </body>
     </html>
   );
