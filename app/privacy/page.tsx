@@ -1,183 +1,143 @@
-import { Shield, Lock, FileText, CheckCircle2 } from "lucide-react";
+import { Shield } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
+import { LegalPageShell } from "../components/LegalPageShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Learn how WISDO TECH collects, handles, and protects client enquiry details and personal information across our website and communication channels.",
+  description:
+    "How WISDO TECH handles project enquiries, browser-local utilities on WISDO Tools, financial inputs in WISDO AI Tools, GENESIS AI conversations, cookies, and Indian privacy obligations.",
   alternates: {
     canonical: "https://wisdotech.in/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | WISDO TECH",
-    description: "Learn how WISDO TECH collects, handles, and protects client enquiry details and personal information across our website and communication channels.",
-    url: "https://wisdotech.in/privacy",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy | WISDO TECH",
-    description: "Learn how WISDO TECH collects, handles, and protects client enquiry details and personal information across our website and communication channels.",
   },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-slate-50 min-h-screen py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-12 border border-slate-200/90 shadow-xs">
-        
-        {/* Header */}
-        <div className="flex items-center gap-4 border-b border-slate-100 pb-8 mb-8">
-          <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center shrink-0 border border-emerald-100">
-            <Shield className="w-6 h-6 text-emerald-600" />
-          </div>
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Privacy Policy</h1>
-            <p className="text-xs sm:text-sm font-medium text-slate-500 mt-1">
-              Effective Date: October 2026 | WISDO TECH (Chennai, India)
-            </p>
-          </div>
+    <LegalPageShell
+      title="Privacy Policy"
+      version="2.0"
+      effectiveDate="December 5, 2026"
+      activePath="/privacy-policy"
+      icon={<Shield className="w-6 h-6" />}
+      summary="This policy covers the main WISDO TECH agency website, WISDO Tools (/tools), WISDO AI Tools (/ai-tools), and GENESIS AI. PDF and image utilities and current Business Intelligence workspaces process files and numbers locally in your browser without uploading them to WISDO servers. Standard hosting connection logs still apply at our edge hosting provider (Vercel)."
+    >
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          1. Scope &amp; Services Covered
+        </h2>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+          <li>
+            <strong>WISDO TECH Agency Website:</strong> Main informational pages, Contact (<Link href="/contact" className="text-[#0B4437] font-semibold hover:underline">/contact</Link>), and Project Discovery (<Link href="/quote" className="text-[#0B4437] font-semibold hover:underline">/quote</Link>).
+          </li>
+          <li>
+            <strong>WISDO Tools (<Link href="/tools" className="text-[#0B4437] font-semibold hover:underline">/tools</Link>):</strong> Client-side PDF, image, spreadsheet, JSON, and XML browser utilities.
+          </li>
+          <li>
+            <strong>WISDO AI Tools (<Link href="/ai-tools" className="text-[#0B4437] font-semibold hover:underline">/ai-tools</Link>):</strong> Interactive browser-local Business Doctor AI and Profit Intelligence AI previews.
+          </li>
+          <li>
+            <strong>GENESIS AI Assistant:</strong> Available only on main marketing pages (intentionally hidden inside utility and BI workspaces) to answer website and service questions inside your browser session.
+          </li>
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          2. Where Processing Occurs &amp; Information Collected
+        </h2>
+        <div className="space-y-3 text-sm text-slate-600">
+          <p>
+            <strong>a) Contact &amp; Quotation Submissions:</strong> When you submit our enquiry forms, your name, email address, phone/WhatsApp number, organization name (optional), and project scope are processed to respond to your enquiry. Forms enforce automated malicious link blocking and let you review WhatsApp/Gmail drafts before sending.
+          </p>
+          <p>
+            <strong>b) WISDO Tools File Processing (On-Device):</strong> Files you drop into live PDF, image, Word/Excel/CSV, JSON, and XML utilities are processed strictly inside your browser tab memory and Web Worker. Uploaded files, filenames, and extracted outputs are <strong>not transmitted</strong> to WISDO TECH servers or third-party AI APIs. Object URLs clear when you click Clear / Start Over or close the tab.
+          </p>
+          <p>
+            <strong>c) Business Financial Inputs (On-Device):</strong> Sales figures, material/stock costs, rent, salaries, cash balances, and pricing scenarios entered into Business Doctor AI or Profit Intelligence AI run locally in your browser without server transmission.
+          </p>
+          <p>
+            <strong>d) Hosting &amp; Infrastructure Logs:</strong> Our hosting infrastructure (Vercel Inc.) processes standard HTTP connection metadata (IP address, user agent, requested URL, timestamp) at CDN edge nodes for routing, DDoS mitigation, and security monitoring. We do not claim zero technical telemetry at the HTTP network layer.
+          </p>
         </div>
+      </section>
 
-        {/* Content */}
-        <div className="space-y-8 text-slate-700 text-sm sm:text-base leading-relaxed">
-          
-          <section className="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200/70 text-slate-700 space-y-2">
-            <h2 className="text-base sm:text-lg font-bold text-emerald-950 flex items-center gap-2">
-              <Lock className="w-5 h-5 text-emerald-700 shrink-0" />
-              Summary of Our Privacy Practices
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-              WISDO TECH provides custom software development, business website development, UI/UX design, and digital solutions. We only collect the information necessary to evaluate your project and communicate with you. We do not sell or rent your personal data to advertisers. When you request a consultation or chat on WhatsApp, our website prepares a draft message in your browser that you review and send yourself.
-            </p>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          3. Cookies, Local Storage &amp; Preferences
+        </h2>
+        <p className="text-sm text-slate-600">
+          We store only non-sensitive browser-local preferences in{" "}
+          <code className="px-1 py-0.5 rounded bg-slate-100">localStorage</code>{" "}
+          (pinned favourite utilities, recently opened utilities, and your explicit consent toggle). Advertising pixels and paid-plan cookies are disabled. Manage or clear these preferences anytime on our{" "}
+          <Link href="/cookie-policy" className="text-[#0B4437] font-semibold hover:underline">
+            Cookie Policy
+          </Link>{" "}
+          page.
+        </p>
+      </section>
 
-          {/* Section 1 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">1. Information We Collect</h2>
-            <p className="text-slate-600">
-              When you interact with WISDO TECH through our Contact page (<Link href="/contact" className="text-emerald-700 font-semibold hover:underline">/contact</Link>), Project Discovery page (<Link href="/quote" className="text-emerald-700 font-semibold hover:underline">/quote</Link>), or direct communication channels, we collect information you provide directly:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
-              <li><strong>Contact Details:</strong> Full name, mobile / WhatsApp phone number, and email address.</li>
-              <li><strong>Project Details:</strong> Business or organisation name, requested service (e.g. software development, website development, custom tech solutions), project description/objective, timeline expectations, and comfortable budget range.</li>
-              <li><strong>Focus Selections:</strong> In our Community Support initiative, whether your focus is an early-stage starter idea or student practical learning guidance.</li>
-              <li><strong>Communication Preferences:</strong> Preferred contact method (Email, Phone, or WhatsApp).</li>
-            </ul>
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-slate-600">
-              <strong>Required vs. Optional Fields:</strong> Your name, phone number, email address, and project description or service selection are required to review and respond to your enquiry. Business/organisation name, budget selection, and additional requirement notes are optional.
-            </div>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          4. Legal Grounds &amp; Indian Privacy Compliance (DPDP Act 2023)
+        </h2>
+        <p className="text-sm text-slate-600">
+          We process personal information collected via enquiry forms on the basis of your explicit consent and legitimate steps requested prior to service engagement, aligned with the Indian{" "}
+          <strong>Information Technology Act, 2000</strong> (SPDI Rules during transition),{" "}
+          <strong>CERT-In</strong> security directions, and phased commencement of the{" "}
+          <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> &amp;{" "}
+          <strong>DPDP Rules, 2025</strong> (G.S.R. 846(E)). You retain rights to access, correct, update, or request erasure of consultation records, and to withdraw consent at any time.
+        </p>
+      </section>
 
-          {/* Section 2 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">2. How Your Enquiry Is Handled</h2>
-            <p className="text-slate-600">
-              Our website uses transparent, client-controlled communication flows:
-            </p>
-            <div className="space-y-3">
-              <div className="p-4 rounded-xl border border-slate-200/90 bg-white space-y-1.5">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  No Automated or Secret Messaging
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  The website does <strong>not</strong> automatically transmit emails or WhatsApp messages in the background on your personal behalf. When you click “Request a Consultation” or “Chat on WhatsApp”, our application formats a structured draft and opens your visitor browser tab to Gmail Compose or WhatsApp Web. You retain complete control to inspect, modify, or cancel the draft before sending.
-                </p>
-              </div>
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          5. Retention, Third Parties, Security &amp; Children
+        </h2>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+          <li>
+            <strong>Retention:</strong> Consultation correspondence is retained only while needed to fulfill your inquiry or legal obligations; browser utility files are never stored server-side.
+          </li>
+          <li>
+            <strong>Third-Party Infrastructure:</strong> Vercel Inc. (CDN/hosting), Google LLC (Gmail communication when used), and Meta Platforms Inc. (WhatsApp Web when initiated by you). International CDN routing may involve cross-border edge transit handled under TLS encryption.
+          </li>
+          <li>
+            <strong>Security:</strong> Enforced HTTPS/HSTS, strict CSP headers, file magic-byte verification, XXE blocking, formula neutralization, and input sanitization.
+          </li>
+          <li>
+            <strong>Children:</strong> Services and business utilities are intended for adults and businesses, not knowingly targeted at children under 18.
+          </li>
+        </ul>
+      </section>
 
-              <div className="p-4 rounded-xl border border-slate-200/90 bg-white space-y-1.5">
-                <h3 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  Internal Enquiry Record &amp; Server Notification
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600">
-                  When you submit an enquiry, our backend actions log an internal consultation lead containing your entered details (name, contact details, requested services, timestamp). If server-side SMTP email notification is active in production, an internal alert is dispatched directly to WISDO TECH&apos;s team inbox (<a href="mailto:wisdotech1@gmail.com" className="text-emerald-700 font-semibold hover:underline">wisdotech1@gmail.com</a>) to facilitate project review.
-                </p>
-              </div>
-            </div>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">
+          6. Future Accounts, Analytics &amp; Advertising
+        </h2>
+        <p className="text-sm text-slate-600">
+          Multi-user accounts, database storage, paid subscriptions, and advertisements are currently disabled. Before any future server-side document tool, analytics, or Google AdSense slot is enabled, this policy and explicit user consent prompts will be updated prior to transmission.
+        </p>
+      </section>
 
-          {/* Section 3 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">3. Why We Collect Your Information</h2>
-            <p className="text-slate-600">
-              We process your enquiry details strictly for legitimate business purposes:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
-              <li>To understand your business operational bottlenecks, software specifications, or website requirements.</li>
-              <li>To prepare tailored architectural recommendations, project timelines, and transparent cost estimates.</li>
-              <li>To respond to your inquiries via your indicated contact method (WhatsApp, phone, or email).</li>
-              <li>To evaluate eligibility for case-by-case Community Support or provide educational guidance to genuine learners.</li>
-            </ul>
-            <p className="text-slate-600 text-xs sm:text-sm">
-              <strong>We do not sell, rent, monetize, or disclose your personal data to marketing third parties or data aggregators.</strong>
-            </p>
-          </section>
-
-          {/* Section 4 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">4. Third-Party Service Providers</h2>
-            <p className="text-slate-600">
-              We rely on trusted infrastructure providers to deliver our website and services:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
-              <li><strong>Hosting & Cloud Infrastructure:</strong> Our website is hosted on Vercel Inc., which provides CDN edge routing, SSL encryption, and serverless execution. Vercel processes standard HTTP connection logs (IP addresses, user agents) for security and operational monitoring.</li>
-              <li><strong>WhatsApp (Meta Platforms, Inc.):</strong> When you choose to chat with us via WhatsApp, communications are subject to WhatsApp’s End-to-End Encryption and Terms of Service.</li>
-              <li><strong>Google LLC (Gmail / Workspace):</strong> When you communicate via email, correspondence is transmitted and stored on Google’s secure email infrastructure under their enterprise security protections.</li>
-            </ul>
-          </section>
-
-          {/* Section 5 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">5. Security Policy: Link & Phishing Protection</h2>
-            <p className="text-slate-600">
-              To protect both our visitors and team members against phishing, malware, and spam:
-            </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 text-xs sm:text-sm">
-              <li>Our enquiry forms enforce an automated link policy: external URLs, URL shorteners (e.g. bit.ly, tinyurl), raw IP addresses, and executable URI schemes (<code className="text-emerald-800 bg-slate-100 px-1 py-0.5 rounded">javascript:</code>, <code className="text-emerald-800 bg-slate-100 px-1 py-0.5 rounded">data:</code>) are strictly blocked from being submitted or forwarded.</li>
-              <li>Visitors are requested to describe reference requirements in plain words.</li>
-              <li>We enforce automated content filters to reject spam and job-seeking resumes (as WISDO TECH is currently not hiring).</li>
-            </ul>
-          </section>
-
-          {/* Section 6 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">6. Data Retention & Your Rights</h2>
-            <p className="text-slate-600">
-              We retain consultation records only as long as necessary to facilitate ongoing communication, project planning, or fulfillment of contracted deliverables. If you wish to inspect, update, correct, or request the complete deletion of your contact records from our systems, please write to us at <a href="mailto:wisdotech1@gmail.com" className="text-emerald-700 font-semibold hover:underline">wisdotech1@gmail.com</a>. We will honor your request promptly.
-            </p>
-          </section>
-
-          {/* Section 7 */}
-          <section className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">7. Security Measures & Disclaimers</h2>
-            <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-              We implement comprehensive security measures including HTTPS/TLS encryption, parameterized database/ORM querying, Content Security Policy (CSP) headers, strict transport security (HSTS), honeypot anti-spam filters, and input sanitization to safeguard your information. However, please note that no method of electronic storage or transmission over the Internet can be guaranteed as 100% invulnerable. We encourage clients to exercise good judgment and avoid transmitting unrequested payment card numbers or sensitive passwords in initial project enquiry briefs.
-            </p>
-          </section>
-
-          {/* Section 8 */}
-          <section className="pt-4 border-t border-slate-100 space-y-2">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">8. Contact Us Regarding Privacy</h2>
-            <p className="text-slate-600 text-xs sm:text-sm">
-              For any questions, clarifications, or requests concerning this Privacy Policy, please reach out to:
-            </p>
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1 text-slate-700">
-              <p><strong>WISDO TECH</strong> — Software & Web Solutions</p>
-              <p>Email: <a href="mailto:wisdotech1@gmail.com" className="text-emerald-700 hover:underline">wisdotech1@gmail.com</a></p>
-              <p>Phone / WhatsApp: <a href="https://wa.me/919787362199" className="text-emerald-700 hover:underline">+91 9787362199</a></p>
-              <p>Location: Chennai, Tamil Nadu, India</p>
-            </div>
-            <div className="pt-3 flex gap-4 text-xs font-semibold text-slate-500">
-              <Link href="/terms" className="text-emerald-700 hover:underline flex items-center gap-1">
-                <FileText className="w-3.5 h-3.5" /> Read Terms of Service
-              </Link>
-            </div>
-          </section>
-
-        </div>
-      </div>
-    </div>
+      <section className="pt-4 border-t border-slate-100 space-y-2 text-sm text-slate-600">
+        <h2 className="text-lg font-bold text-slate-900">
+          7. Privacy Requests &amp; Grievance Contact
+        </h2>
+        <p>
+          For access, correction, erasure, consent withdrawal, or complaints, contact{" "}
+          <a
+            href="mailto:wisdotech1@gmail.com"
+            className="text-[#0B4437] font-semibold hover:underline"
+          >
+            wisdotech1@gmail.com
+          </a>{" "}
+          or see our{" "}
+          <Link href="/grievance-support" className="text-[#0B4437] font-semibold hover:underline">
+            Grievance &amp; Support
+          </Link>{" "}
+          page. *(Formal legal entity registration type, registered office postal address, and appointed Grievance Officer name will be published here once confirmed in writing by the founder.)*
+        </p>
+      </section>
+    </LegalPageShell>
   );
 }

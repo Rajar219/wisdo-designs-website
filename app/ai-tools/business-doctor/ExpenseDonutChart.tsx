@@ -29,19 +29,19 @@ export function ExpenseDonutChart({
       label: "Stock / Materials",
       value: cogsVal,
       pct: sum > 0 ? (cogsVal / sum) * 100 : 0,
-      color: "#064E3B",
+      color: "#062D24",
     },
     {
       label: "Operating Expenses",
       value: opexVal,
       pct: sum > 0 ? (opexVal / sum) * 100 : 0,
-      color: "#34D399",
+      color: "#16866B",
     },
     {
       label: "Staff Salaries",
       value: payrollVal,
       pct: sum > 0 ? (payrollVal / sum) * 100 : 0,
-      color: "#CBD5E1",
+      color: "#E5C991",
     },
   ];
 

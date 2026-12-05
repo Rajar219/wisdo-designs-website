@@ -65,12 +65,13 @@ export default function Footer() {
             </Link>
           </div>
 
-          {/* AI Tools */}
+          {/* AI Tools & Utilities */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4 md:gap-5">
-            <p className="font-bold text-slate-900 mb-1 md:mb-2 font-sans tracking-wide text-lg">AI Tools</p>
-            <Link href="/ai-tools" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">WISDO AI Tools</Link>
-            <Link href="/ai-tools/business-doctor" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">Business Doctor AI</Link>
-            <Link href="/ai-tools/profit-intelligence" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">Profit Intelligence AI</Link>
+            <p className="font-bold text-slate-900 mb-1 md:mb-2 font-sans tracking-wide text-lg">Tools &amp; AI</p>
+            <Link href="/tools" className="text-slate-500 hover:text-blue-600 transition-colors text-base font-medium">WISDO Tools</Link>
+            <Link href="/ai-tools" className="text-slate-500 hover:text-[#0B4437] transition-colors text-base font-medium">WISDO AI Tools</Link>
+            <Link href="/ai-tools/business-doctor" className="text-slate-500 hover:text-[#0B4437] transition-colors text-base font-medium">Business Doctor AI</Link>
+            <Link href="/ai-tools/profit-intelligence" className="text-slate-500 hover:text-[#0B4437] transition-colors text-base font-medium">Profit Intelligence AI</Link>
           </div>
 
           {/* Quick Links */}
@@ -94,13 +95,20 @@ export default function Footer() {
 
         </div>
 
-        <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-slate-500 text-sm font-medium">
+        <div className="border-t border-slate-200 pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <p className="text-slate-500 text-sm font-medium shrink-0">
             © {new Date().getFullYear()} Wisdo Tech. All rights reserved.
           </p>
-          <div className="flex gap-8 text-sm text-slate-500 font-medium">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
             <Link href="/privacy-policy" className="hover:text-emerald-600 transition-colors">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="hover:text-emerald-600 transition-colors">Terms of Service</Link>
+            <Link href="/terms-of-service" className="hover:text-emerald-600 transition-colors">Terms &amp; Conditions</Link>
+            <Link href="/cookie-policy" className="hover:text-emerald-600 transition-colors">Cookie Policy</Link>
+            <Link href="/ai-disclaimer" className="hover:text-emerald-600 transition-colors">AI Disclaimer</Link>
+            <Link href="/acceptable-use" className="hover:text-emerald-600 transition-colors">Acceptable Use</Link>
+            <Link href="/data-privacy" className="hover:text-emerald-600 transition-colors">Data Privacy</Link>
+            <Link href="/third-party-licenses" className="hover:text-emerald-600 transition-colors">Third-Party Licenses</Link>
+            <Link href="/grievance-support" className="hover:text-emerald-600 transition-colors">Grievance &amp; Support</Link>
+            <Link href="/refund-cancellation" className="hover:text-emerald-600 transition-colors">Refund &amp; Cancellation</Link>
           </div>
         </div>
       </div>

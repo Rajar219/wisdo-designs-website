@@ -14,20 +14,36 @@ import {
   FileText,
   MessageCircle,
   Cpu,
+  Search,
+  Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { GlobalToolSearchModal } from "./GlobalToolSearchModal";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [toolSearchOpen, setToolSearchOpen] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState<{ [key: string]: boolean }>({
     services: false,
     solutions: false,
+    tools: false,
     "ai-tools": false,
   });
   const pathname = usePathname();
+
+  useEffect(() => {
+    const handleShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setToolSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -96,6 +112,19 @@ export default function Navbar() {
       ],
     },
     {
+      id: "tools",
+      label: "Tools",
+      href: "/tools",
+      icon: Wrench,
+      children: [
+        { label: "All Utilities Overview", href: "/tools" },
+        { label: "Merge PDF", href: "/tools/merge-pdf" },
+        { label: "Split PDF", href: "/tools/split-pdf" },
+        { label: "Image Converter", href: "/tools/image-converter" },
+        { label: "Image Compressor", href: "/tools/image-compressor" },
+      ],
+    },
+    {
       id: "ai-tools",
       label: "AI Tools",
       href: "/ai-tools",
@@ -144,6 +173,9 @@ export default function Navbar() {
     }
     if (item.href === "/solutions") {
       return pathname.startsWith("/solutions");
+    }
+    if (item.href === "/tools") {
+      return pathname.startsWith("/tools");
     }
     if (item.href === "/ai-tools") {
       return pathname.startsWith("/ai-tools");
@@ -266,7 +298,7 @@ export default function Navbar() {
             </Link>
 
             {/* Nav Links */}
-            <div className="flex items-center gap-4 xl:gap-7 font-medium text-sm xl:text-[15px] text-slate-500 whitespace-nowrap">
+            <div className="flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-[15px] text-slate-600 whitespace-nowrap">
               <Link
                 href="/"
                 className={`relative transition-colors duration-300 group py-2 ${
@@ -320,19 +352,40 @@ export default function Navbar() {
               </Link>
 
               <Link
+                href="/tools"
+                className={`relative transition-colors duration-300 group py-2 inline-flex items-center gap-1.5 ${
+                  pathname.startsWith("/tools")
+                    ? "text-blue-600 font-bold"
+                    : "hover:text-blue-600"
+                }`}
+              >
+                <span>Tools</span>
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#2563EB] text-white">
+                  NEW
+                </span>
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] bg-blue-600 rounded-full transition-all duration-300 ${
+                    pathname.startsWith("/tools")
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </Link>
+
+              <Link
                 href="/ai-tools"
                 className={`relative transition-colors duration-300 group py-2 inline-flex items-center gap-1.5 ${
                   pathname.startsWith("/ai-tools")
-                    ? "text-emerald-600 font-bold"
-                    : "hover:text-emerald-600"
+                    ? "text-[#0B4437] font-bold"
+                    : "hover:text-[#0B4437]"
                 }`}
               >
                 <span>AI Tools</span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-500/30">
-                  Preview
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#0B4437] text-[#E5C991] border border-[#16866B]/40">
+                  NEW
                 </span>
                 <span
-                  className={`absolute bottom-0 left-0 h-[2px] bg-emerald-600 rounded-full transition-all duration-300 ${
+                  className={`absolute bottom-0 left-0 h-[2px] bg-[#0B4437] rounded-full transition-all duration-300 ${
                     pathname.startsWith("/ai-tools")
                       ? "w-full"
                       : "w-0 group-hover:w-full"
@@ -413,19 +466,29 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* CTA Button */}
-            <Link
-              href="/quote"
-              className="group relative bg-slate-900 border border-slate-700/50 text-white px-7 py-2.5 rounded-full overflow-hidden transition-all duration-300 shadow-md shadow-slate-900/10 hover:shadow-emerald-500/25 hover:scale-105 font-medium text-center"
-            >
-              <span className="relative z-10 transition-colors group-hover:text-white">
-                Start Your Project
-              </span>
+            {/* Search + CTA Button */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setToolSearchOpen(true)}
+                aria-label="Search tools (Ctrl+K)"
+                title="Quick Search (Ctrl+K)"
+                className="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-blue-600 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <Search className="w-4 h-4" />
+              </button>
 
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-600 to-emerald-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <Link
+                href="/quote"
+                className="group relative bg-slate-900 border border-slate-700/50 text-white px-6 py-2.5 rounded-full overflow-hidden transition-all duration-300 shadow-md shadow-slate-900/10 hover:shadow-blue-500/25 hover:scale-105 font-medium text-center text-sm"
+              >
+                <span className="relative z-10 transition-colors group-hover:text-white">
+                  Start Your Project →
+                </span>
 
-              <div className="absolute inset-0 bg-white/20 blur-md opacity-0 group-hover:animate-pulse transition-opacity" />
-            </Link>
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
@@ -546,7 +609,7 @@ export default function Navbar() {
           <div className="flex-1 min-w-0 flex flex-col justify-between overflow-hidden bg-transparent">
             {/* Scrollable links area */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 xs:px-4 py-3 space-y-1">
-              {/* Clean Menu Heading — NO stars, NO sparkles */}
+              {/* Clean Menu Heading */}
               <div className="pb-2 pt-0.5 px-2">
                 <span className="text-[11px] font-bold tracking-widest text-slate-500 uppercase">
                   Menu
@@ -578,9 +641,19 @@ export default function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="flex-1 text-sm font-semibold tracking-tight py-0.5 text-slate-900 group-hover:text-emerald-950 focus:outline-hidden"
+                        className="flex-1 text-sm font-semibold tracking-tight py-0.5 text-slate-900 group-hover:text-emerald-950 focus:outline-hidden inline-flex items-center gap-2"
                       >
-                        {item.label}
+                        <span>{item.label}</span>
+                        {item.id === "tools" && (
+                          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#2563EB] text-white">
+                            NEW
+                          </span>
+                        )}
+                        {item.id === "ai-tools" && (
+                          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#0B4437] text-[#E5C991]">
+                            NEW
+                          </span>
+                        )}
                       </Link>
 
                       {hasChildren ? (
@@ -687,6 +760,10 @@ export default function Navbar() {
           </div>
         </div>
       </aside>
+      <GlobalToolSearchModal
+        open={toolSearchOpen}
+        onClose={() => setToolSearchOpen(false)}
+      />
     </>
   );
 }

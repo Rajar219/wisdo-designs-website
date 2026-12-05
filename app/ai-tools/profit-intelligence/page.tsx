@@ -125,7 +125,7 @@ export default function ProfitIntelligenceLandingPage() {
   ];
 
   return (
-    <div className="bg-[#FAF9F5] text-[#111827] min-h-screen">
+    <div className="bg-[#FAF8F3] text-[#111827] min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -146,21 +146,21 @@ export default function ProfitIntelligenceLandingPage() {
               AI Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#064E3B] font-semibold">
+            <span className="text-[#0B4437] font-semibold">
               Profit Intelligence AI
             </span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3EFE2] border border-[#E4CFA0] text-[11px] font-semibold text-[#064E3B]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF3EF] border border-[#E5C991] text-[11px] font-semibold text-[#0B4437]">
                 <Layers className="w-3.5 h-3.5" />
                 <span>Interactive Preview · Exact Accounting Math</span>
               </div>
 
               <h1 className="font-editorial text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight text-[#111827]">
                 Profit Intelligence{" "}
-                <em className="italic text-[#064E3B]">AI</em>
+                <em className="italic text-[#0B4437]">AI</em>
               </h1>
 
               <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl">
@@ -170,14 +170,14 @@ export default function ProfitIntelligenceLandingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/ai-tools/profit-intelligence/app"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#064E3B] hover:bg-[#083B2E] text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B4437] hover:bg-[#062D24] text-white text-sm font-semibold transition-colors"
                 >
                   <span>Launch Profit Intelligence App</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/ai-tools/business-doctor"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F6F8F7] text-[#111827] text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F8F6F0] text-[#111827] text-sm font-medium transition-colors"
                 >
                   <span>See Business Doctor AI</span>
                 </Link>
@@ -186,12 +186,12 @@ export default function ProfitIntelligenceLandingPage() {
 
             {/* Static Interface Preview matching Screen 03 */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#F6F8F7] border border-[#E5E7EB] p-4 sm:p-5 shadow-md">
+              <div className="rounded-2xl bg-[#F8F6F0] border border-[#E5E7EB] p-4 sm:p-5 shadow-md">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] text-xs">
                   <span className="font-semibold text-[#111827]">
                     Profit &amp; Pricing Analysis (Sample Preview)
                   </span>
-                  <span className="text-[#064E3B] font-medium">
+                  <span className="text-[#0B4437] font-medium">
                     Deterministic
                   </span>
                 </div>
@@ -224,8 +224,8 @@ export default function ProfitIntelligenceLandingPage() {
                     </p>
                     <svg viewBox="0 0 220 75" aria-hidden="true" className="w-full h-auto">
                       <line x1="10" y1="60" x2="210" y2="26" stroke="#D97706" strokeWidth="2" />
-                      <line x1="10" y1="68" x2="210" y2="12" stroke="#059669" strokeWidth="2" />
-                      <circle cx="118" cy="41" r="4" fill="#064E3B" />
+                      <line x1="10" y1="68" x2="210" y2="12" stroke="#0B4437" strokeWidth="2" />
+                      <circle cx="118" cy="41" r="4" fill="#0B4437" />
                     </svg>
                   </div>
 
@@ -237,11 +237,11 @@ export default function ProfitIntelligenceLandingPage() {
                       <span>Current (₹699)</span>
                       <span>₹279 / unit</span>
                     </div>
-                    <div className="flex justify-between text-[#064E3B] font-semibold">
+                    <div className="flex justify-between text-[#0B4437] font-semibold">
                       <span>+5% Price (₹734)</span>
                       <span>₹314 / unit</span>
                     </div>
-                    <div className="flex justify-between text-[#064E3B] font-semibold">
+                    <div className="flex justify-between text-[#0B4437] font-semibold">
                       <span>+10% Price (₹769)</span>
                       <span>₹349 / unit</span>
                     </div>
@@ -262,7 +262,7 @@ export default function ProfitIntelligenceLandingPage() {
                 key={u.title}
                 className="rounded-xl border border-[#E5E7EB] bg-white p-5 space-y-2"
               >
-                <div className="flex items-center gap-2 text-[#064E3B]">
+                <div className="flex items-center gap-2 text-[#0B4437]">
                   <Check className="w-4 h-4 shrink-0" />
                   <h2 className="text-sm font-bold text-[#111827]">{u.title}</h2>
                 </div>
@@ -297,14 +297,14 @@ export default function ProfitIntelligenceLandingPage() {
 
             <div className="rounded-xl border border-[#C6DFD3] bg-[#EDF5F1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#082F29] leading-relaxed">
+                <ShieldCheck className="w-5 h-5 text-[#0B4437] shrink-0 mt-0.5" />
+                <p className="text-xs text-[#062D24] leading-relaxed">
                   <strong>Availability Disclosure:</strong> All pricing, margin, and break-even outputs are deterministic browser calculations. Predictive demand elasticity remains inactive until historical sales data meets validation thresholds.
                 </p>
               </div>
               <Link
                 href="/ai-tools/profit-intelligence/app"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#064E3B] hover:bg-[#083B2E] text-white text-xs font-semibold shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B4437] hover:bg-[#062D24] text-white text-xs font-semibold shrink-0"
               >
                 <span>Launch App</span>
                 <ArrowRight className="w-3.5 h-3.5" />

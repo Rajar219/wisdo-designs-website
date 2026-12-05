@@ -10,12 +10,18 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@pdfsmaller/pdf-encrypt-lite": "^1.2.0",
+    "docx": "^9.16.2",
+    "fflate": "^0.8.3",
     "lucide-react": "^0.577.0",
+    "mammoth": "^1.13.0",
     "next": "16.1.6",
     "nodemailer": "^9.0.5",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -137,19 +137,19 @@ export default function BusinessDoctorLandingPage() {
   ];
 
   return (
-    <div className="bg-[#FAF9F5] text-[#111827] min-h-screen">
+    <div className="bg-[#FAF8F3] text-[#111827] min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* ===== PRODUCT HERO ===== */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#063529] text-white border-b border-[#144739]">
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#062D24] text-white border-b border-[#165947]">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs text-[#B8CFC7] mb-8"
+            className="flex items-center gap-1.5 text-xs text-[#D5E6DF] mb-8"
           >
             <Link href="/" className="hover:text-white">
               Home
@@ -159,14 +159,14 @@ export default function BusinessDoctorLandingPage() {
               AI Tools
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#E4CFA0] font-medium">
+            <span className="text-[#E5C991] font-medium">
               Business Doctor AI
             </span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B4234] border border-[#1E5C4B] text-[11px] font-semibold text-[#E4CFA0]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B4437] border border-[#1E5C4B] text-[11px] font-semibold text-[#E5C991]">
                 <Activity className="w-3.5 h-3.5" />
                 <span>Early Preview · Session-Local</span>
               </div>
@@ -183,14 +183,14 @@ export default function BusinessDoctorLandingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/ai-tools/business-doctor/app"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#E4CFA0] hover:bg-[#DEC389] text-[#082F29] text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#E5C991] hover:bg-[#DEC389] text-[#062D24] text-sm font-semibold transition-colors"
                 >
                   <span>Launch Business Doctor App</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/ai-tools/profit-intelligence"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#2C6857] bg-[#083B2E]/70 hover:bg-[#0B4A3A] text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#2C6857] bg-[#062D24]/70 hover:bg-[#0B4A3A] text-white text-sm font-medium transition-colors"
                 >
                   <span>See Profit Intelligence AI</span>
                 </Link>
@@ -199,9 +199,9 @@ export default function BusinessDoctorLandingPage() {
 
             {/* Product Interface Preview (Server-rendered static preview matching Screen 02) */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#F6F8F7] text-[#111827] border border-[#1F5C4C] p-4 sm:p-5 shadow-xl">
+              <div className="rounded-2xl bg-[#F8F6F0] text-[#111827] border border-[#1F5C4C] p-4 sm:p-5 shadow-xl">
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB] text-xs">
-                  <span className="font-semibold text-[#064E3B]">
+                  <span className="font-semibold text-[#0B4437]">
                     Business Overview Workspace (Sample Preview)
                   </span>
                   <span className="text-[#64748B]">₹ INR</span>
@@ -237,7 +237,7 @@ export default function BusinessDoctorLandingPage() {
                         cy="40"
                         r="28"
                         fill="none"
-                        stroke="#064E3B"
+                        stroke="#0B4437"
                         strokeWidth="10"
                         strokeDasharray="108 176"
                         transform="rotate(-90 40 40)"
@@ -256,7 +256,7 @@ export default function BusinessDoctorLandingPage() {
                     <p className="text-[#92400E]">
                       • Inventory holding period is elevated
                     </p>
-                    <p className="text-[#064E3B]">
+                    <p className="text-[#0B4437]">
                       • Positive operating surplus retained
                     </p>
                   </div>
@@ -299,9 +299,9 @@ export default function BusinessDoctorLandingPage() {
               ].map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F5] p-5"
+                  className="rounded-xl border border-[#E5E7EB] bg-[#FAF8F3] p-5"
                 >
-                  <span className="text-xs font-bold text-[#064E3B]">
+                  <span className="text-xs font-bold text-[#0B4437]">
                     STEP {s.step}
                   </span>
                   <h3 className="mt-1.5 text-base font-bold text-[#111827]">
@@ -326,7 +326,7 @@ export default function BusinessDoctorLandingPage() {
                   key={u.vertical}
                   className="rounded-xl border border-[#E5E7EB] p-5 flex items-start gap-3"
                 >
-                  <Check className="w-4 h-4 text-[#064E3B] shrink-0 mt-1" />
+                  <Check className="w-4 h-4 text-[#0B4437] shrink-0 mt-1" />
                   <div>
                     <h3 className="text-sm font-bold text-[#111827]">
                       {u.vertical}
@@ -366,14 +366,14 @@ export default function BusinessDoctorLandingPage() {
 
           <div className="rounded-xl border border-[#C6DFD3] bg-[#EDF5F1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" />
-              <p className="text-xs text-[#082F29] leading-relaxed">
+              <ShieldCheck className="w-5 h-5 text-[#0B4437] shrink-0 mt-0.5" />
+              <p className="text-xs text-[#062D24] leading-relaxed">
                 <strong>Availability Disclosure:</strong> Interactive preview runs exact accounting ratios and structured SMB diagnostic rules locally in your browser. Historical time-series forecasting requires 12+ months of historical sales data and is not yet active.
               </p>
             </div>
             <Link
               href="/ai-tools/business-doctor/app"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#064E3B] hover:bg-[#083B2E] text-white text-xs font-semibold shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B4437] hover:bg-[#062D24] text-white text-xs font-semibold shrink-0"
             >
               <span>Launch App</span>
               <ArrowRight className="w-3.5 h-3.5" />
