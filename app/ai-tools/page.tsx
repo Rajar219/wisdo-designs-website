@@ -7,40 +7,48 @@ import {
   ArrowRight,
   BarChart3,
   Check,
+  Clock,
+  FileText,
+  Image as ImageIcon,
   Layers,
   ShieldCheck,
   Store,
   TrendingUp,
   Zap,
 } from "lucide-react";
+import {
+  getAIPlatformTools,
+  type AIToolDefinition,
+} from "../lib/ai-tools/registry";
+import { AdSlotPlaceholder } from "./components/AdSlotPlaceholder";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "WISDO AI Tools – Business Intelligence for Indian SMBs | WISDO",
+    absolute: "WISDO AI Tools – Business Intelligence for Indian SMBs | WISDO TECH",
   },
   description:
-    "Better decisions. Stronger businesses. Explore Business Doctor AI and Profit Intelligence AI—practical business and financial analysis tools built for Indian small and medium businesses.",
+    "Better decisions. Stronger businesses. Practical intelligence tools designed for Indian small and growing businesses — Business Doctor AI and Profit Intelligence AI.",
   alternates: {
     canonical: "https://wisdodesigns.com/ai-tools",
   },
   openGraph: {
     title: "WISDO AI Tools – Better Decisions. Stronger Businesses.",
     description:
-      "Practical business intelligence and profit analysis tools designed for Indian small and medium businesses.",
+      "Practical business intelligence tools designed for Indian small and growing businesses.",
     url: "https://wisdodesigns.com/ai-tools",
     type: "website",
     images: [
       {
-        url: "/ai-tools/smb-owner-hero.webp",
-        width: 900,
-        height: 900,
-        alt: "WISDO AI Tools for Indian small and medium businesses",
+        url: "/ai-tools/smb-woman-owner.webp",
+        width: 960,
+        height: 640,
+        alt: "Indian small business owners using WISDO AI Tools",
       },
     ],
   },
 };
 
-const HERO_BENEFITS = [
+const HERO_PILLARS = [
   {
     icon: BarChart3,
     title: "Business Analysis",
@@ -63,7 +71,65 @@ const HERO_BENEFITS = [
   },
 ];
 
+const AI_DOMAIN_SHOWCASES = [
+  {
+    id: "business-intelligence",
+    title: "Business Intelligence",
+    subtitle: "Retail, Wholesale & Services",
+    image: "/ai-tools/smb-owner-hero.webp",
+    imageAlt: "Indian grocery and retail store proprietor",
+    description:
+      "Examine monthly sales, stock turnover, fixed costs, and pricing margins with deterministic ₹ calculations and structured diagnostics.",
+    primaryAction: {
+      label: "Start Business Doctor",
+      href: "/ai-tools/business-doctor/app",
+    },
+    icon: TrendingUp,
+    verified: true,
+  },
+  {
+    id: "document-intelligence",
+    title: "Document Intelligence",
+    subtitle: "Invoices, Bills & Contracts",
+    image: "/ai-tools/smb-bakery-cafe.webp",
+    imageAlt: "Indian bakery and cafe owner reviewing store counter",
+    description:
+      "Browser-local text extraction (OCR) and document reading tools tailored for bills, supplier statements, and shop paperwork.",
+    primaryAction: null,
+    icon: FileText,
+    verified: false,
+  },
+  {
+    id: "image-intelligence",
+    title: "Image Intelligence",
+    subtitle: "Salons, Fashion & Product Catalogs",
+    image: "/ai-tools/smb-salon-studio.webp",
+    imageAlt: "Indian beauty salon studio founder",
+    description:
+      "Clean storefront photos, receipt cleanup, and catalog imagery verification queued cleanly behind licensing and quality checks.",
+    primaryAction: null,
+    icon: ImageIcon,
+    verified: false,
+  },
+  {
+    id: "creative-intelligence",
+    title: "Creative Intelligence",
+    subtitle: "Catalog Staging & Visual Assets",
+    image: "/ai-tools/smb-woman-owner.webp",
+    imageAlt: "Indian boutique owner inside retail store",
+    description:
+      "Studio product photography templates and catalog enhancement modules planned for future merchant workflows.",
+    primaryAction: null,
+    icon: Layers,
+    verified: false,
+  },
+];
+
 export default function AIToolsHubPage() {
+  const aiTools = getAIPlatformTools();
+  const verifiedAiTools = aiTools.filter((t) => t.status !== "coming_soon");
+  const comingSoonAiTools = aiTools.filter((t) => t.status === "coming_soon");
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -87,179 +153,196 @@ export default function AIToolsHubPage() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: "WISDO AI Tools Suite",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Business Doctor AI",
-          url: "https://wisdodesigns.com/ai-tools/business-doctor",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Profit Intelligence AI",
-          url: "https://wisdodesigns.com/ai-tools/profit-intelligence",
-        },
-      ],
+      itemListElement: verifiedAiTools.map((t: AIToolDefinition, idx: number) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: t.name,
+        url: `https://wisdodesigns.com${t.route}`,
+      })),
     },
   ];
 
   return (
-    <div className="bg-[#FAF9F5] text-[#111827] min-h-screen">
+    <div className="min-h-screen bg-[#F8F6F0] text-[#0F172A] font-inter">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ===== HERO SECTION (MATCHING REFERENCE SCREEN 01) ===== */}
-      <section className="relative pt-24 sm:pt-28 lg:pt-32 bg-[#063529] text-white overflow-hidden">
-        {/* Subtle Editorial Forest-Emerald Sweep */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_35%,rgba(16,98,74,0.45),transparent_58%),radial-gradient(ellipse_at_85%_80%,rgba(6,78,59,0.55),transparent_60%)] pointer-events-none"
-        />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-10 lg:pb-14">
-            {/* Left Editorial Copy */}
-            <div className="lg:col-span-6 space-y-5 py-4 lg:py-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#DEC88E]">
+      {/* ===== EMERALD GREEN & CHAMPAGNE GOLD HERO SECTION ===== */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#062D24] via-[#083A2F] to-[#0B4437] text-white pt-24 sm:pt-28 border-b border-[#165947]">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:pb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Editorial Headline */}
+            <div className="lg:col-span-5 space-y-5">
+              <span className="inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-[#E5C991]">
                 WISDO AI TOOLS
-              </p>
+              </span>
 
-              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.06] text-white">
                 Better decisions.
-                <br />
-                Stronger{" "}
-                <em className="italic font-semibold text-[#E6D3A3]">
-                  businesses.
-                </em>
+                <span className="block mt-1">
+                  Stronger{" "}
+                  <em className="italic text-[#E5C991] font-editorial">
+                    businesses.
+                  </em>
+                </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#D1E0DA] leading-relaxed max-w-lg">
-                Practical business intelligence tools designed for Indian small and medium businesses.
+              <p className="text-base sm:text-lg text-[#D5E6DF] leading-relaxed max-w-md">
+                Practical intelligence tools designed for Indian small and
+                growing businesses.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#our-ai-tools"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#E4CFA0] hover:bg-[#DEC389] text-[#082F29] text-sm font-semibold transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E5C991] hover:bg-[#EDD8AC] text-[#062D24] text-sm font-bold shadow-md transition-colors"
                 >
                   <span>Explore AI Tools</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
-                  href="/ai-tools/business-doctor"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#2C6857] bg-[#083B2E]/70 hover:bg-[#0B4A3A] text-[#F3F7F5] text-sm font-medium transition-colors"
+                  href="/ai-tools/business-doctor/app"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#062D24]/70 hover:bg-[#0B4437] border border-[#2C6B59] text-white text-sm font-semibold transition-colors"
                 >
                   <span>Business Doctor AI</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right: Floating Business Insight Card + Indian SMB Owner Portrait */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden border border-[#195344] bg-[#052920] min-h-[340px] sm:min-h-[390px] flex items-end justify-end">
-                {/* SMB Owner Portrait */}
-                <Image
-                  src="/ai-tools/smb-owner-hero.webp"
-                  alt="Indian small business owner standing inside shop"
-                  width={900}
-                  height={900}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="w-full h-[340px] sm:h-[390px] object-cover object-top select-none"
-                />
-                {/* Soft Left Blend */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-r from-[#063529]/90 via-[#063529]/35 to-transparent pointer-events-none"
-                />
+            {/* Right Split Business Photography + Curved Champagne Arc + Illustrative Overlay */}
+            <div className="lg:col-span-7 relative">
+              <div className="relative rounded-3xl overflow-hidden border border-[#1E5B4B] bg-[#062D24] shadow-2xl h-[340px] sm:h-[390px] grid grid-cols-2">
+                {/* Left Store / Boutique Owner */}
+                <div className="relative h-full overflow-hidden">
+                  <Image
+                    src="/ai-tools/smb-woman-owner.webp"
+                    alt="Indian retail boutique proprietor"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 50vw, 360px"
+                    className="object-cover object-top brightness-95 contrast-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#062D24]/65 via-transparent to-transparent" />
+                </div>
 
-                {/* Overlaid Illustrative Business Insight Card */}
-                <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 w-[250px] sm:w-[275px] rounded-xl bg-[#072C22]/95 border border-[#276150] p-4 shadow-xl text-white">
-                  <div className="flex items-center justify-between text-[11px] text-[#B8CFC7] pb-2 border-b border-[#194A3D]">
-                    <span className="font-medium text-white">
+                {/* Right Store / Grocery Owner */}
+                <div className="relative h-full overflow-hidden border-l border-[#E5C991]/40">
+                  <Image
+                    src="/ai-tools/smb-owner-hero.webp"
+                    alt="Indian grocery and specialty store proprietor"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 50vw, 360px"
+                    className="object-cover object-top brightness-95 contrast-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#062D24]/55 via-transparent to-transparent" />
+                </div>
+
+                {/* Champagne-Gold Curved Accent Swoosh */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 800 390"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                >
+                  <path
+                    d="M350,390 C445,270 430,115 535,0"
+                    fill="none"
+                    stroke="#E5C991"
+                    strokeOpacity="0.85"
+                    strokeWidth="4"
+                  />
+                  <path
+                    d="M0,335 C220,380 510,275 800,320 L800,390 L0,390 Z"
+                    fill="#062D24"
+                    fillOpacity="0.82"
+                  />
+                  <path
+                    d="M0,335 C220,380 510,275 800,320"
+                    fill="none"
+                    stroke="#E5C991"
+                    strokeOpacity="0.8"
+                    strokeWidth="2.5"
+                  />
+                </svg>
+
+                {/* Clearly Labelled Illustrative Sample Card */}
+                <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-6 z-20 w-[235px] sm:w-[270px] rounded-2xl bg-[#062D24]/95 border border-[#2C6B59] p-3.5 sm:p-4 shadow-xl">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-[#D5E6DF]">
                       Business Insight
                     </span>
-                    <span>Sample Preview</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#0B4437] border border-[#2C6B59] text-[9.5px] font-semibold text-[#E5C991]">
+                      Illustrative Sample
+                    </span>
                   </div>
 
-                  <div className="mt-2.5 flex items-baseline justify-between gap-2">
+                  <div className="mt-2 flex items-baseline justify-between gap-2">
                     <div>
-                      <span className="text-[11px] text-[#B8CFC7] block">
+                      <p className="text-[10px] text-[#A8C8BC]">
                         Operating Profit
-                      </span>
-                      <span className="text-xl font-bold text-white tabular-nums">
+                      </p>
+                      <p className="text-lg sm:text-xl font-extrabold text-white tabular-nums">
                         ₹85,000
-                      </span>
+                      </p>
                     </div>
-                    <span className="text-xs font-semibold text-[#6EE7B7] tabular-nums">
+                    <span className="text-[11px] font-bold text-[#34D399]">
                       12.5% margin
                     </span>
                   </div>
 
-                  {/* Subtle Sparkline */}
                   <svg
-                    viewBox="0 0 220 38"
+                    viewBox="0 0 200 38"
                     aria-hidden="true"
-                    className="w-full h-9 mt-2"
+                    className="w-full h-8 mt-2"
                   >
                     <defs>
-                      <linearGradient id="heroSparkFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#10B981" stopOpacity="0.32" />
-                        <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+                      <linearGradient
+                        id="emeraldSparkGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stopColor="#16866B" stopOpacity="0.55" />
+                        <stop offset="100%" stopColor="#16866B" stopOpacity="0" />
                       </linearGradient>
                     </defs>
                     <path
-                      d="M4 32 L46 27 L92 29 L136 16 L178 19 L216 6 L216 38 L4 38 Z"
-                      fill="url(#heroSparkFill)"
+                      d="M4,32 L42,27 L80,29 L118,17 L156,19 L196,6 L196,36 L4,36 Z"
+                      fill="url(#emeraldSparkGrad)"
                     />
-                    <path
-                      d="M4 32 L46 27 L92 29 L136 16 L178 19 L216 6"
+                    <polyline
+                      points="4,32 42,27 80,29 118,17 156,19 196,6"
                       fill="none"
                       stroke="#34D399"
-                      strokeWidth="2"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
                   </svg>
-
-                  <ul className="mt-2 space-y-1 text-[11px] text-[#D1E0DA]">
-                    <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
-                      <span>Review inventory cost</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
-                      <span>Improve gross margin</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
-                      <span>Prioritized 90-day plan</span>
-                    </li>
-                  </ul>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 4 Concise Business Benefit Columns */}
-        <div className="bg-[#052920] border-t border-[#144739]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {HERO_BENEFITS.map((b) => {
-              const Icon = b.icon;
+          {/* 4 Value Pillars Strip */}
+          <div className="mt-10 pt-7 border-t border-[#165947] grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {HERO_PILLARS.map((item) => {
+              const Icon = item.icon;
               return (
-                <div key={b.title} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#0B4234] border border-[#1E5C4B] text-[#DEC88E] flex items-center justify-center shrink-0">
-                    <Icon className="w-4.5 h-4.5" />
-                  </div>
+                <div key={item.title} className="flex items-start gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#0B4437] border border-[#1E5B4B] text-[#E5C991] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </span>
                   <div>
-                    <h2 className="text-sm font-semibold text-white">
-                      {b.title}
-                    </h2>
-                    <p className="text-xs text-[#A9C2B9] mt-0.5">
-                      {b.subtitle}
+                    <p className="text-sm font-semibold text-white">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-[#B9D4CA] mt-0.5">
+                      {item.subtitle}
                     </p>
                   </div>
                 </div>
@@ -269,210 +352,141 @@ export default function AIToolsHubPage() {
         </div>
       </section>
 
-      {/* ===== OUR AI TOOLS — TWO DISTINCT SHOWCASE PANELS ===== */}
+      {/* ===== OUR AI TOOLS — FLAGSHIP BUSINESS INTELLIGENCE SHOWCASE ===== */}
       <section
         id="our-ai-tools"
-        className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FAF9F5]"
+        className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E6E0D4]"
       >
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#064E3B] mb-2">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#0B4437]">
                 OUR AI TOOLS
               </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#111827]">
+              <h2 className="font-editorial text-3xl sm:text-[40px] font-bold tracking-tight text-[#0F172A] mt-2 leading-[1.12]">
                 Business Intelligence for Growing Businesses
               </h2>
             </div>
-            <p className="lg:col-span-6 text-sm sm:text-base text-[#64748B] leading-relaxed lg:text-right max-w-xl lg:ml-auto">
-              Practical, easy-to-use tools that help you analyze, plan and grow your business with confidence.
-            </p>
+            <div className="lg:col-span-5 lg:text-right">
+              <p className="text-sm text-[#475569] leading-relaxed max-w-md lg:ml-auto">
+                Practical, easy-to-use intelligence workspaces built for Indian store owners, salons, bakeries, and distributors.
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-            {/* Showcase 1: Business Doctor AI (Deep Forest Green Identity) */}
-            <article className="rounded-2xl bg-gradient-to-br from-[#082F29] to-[#064E3B] text-white p-7 sm:p-8 flex flex-col justify-between shadow-sm border border-[#134E3F]">
+          <div className="mt-9 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Business Doctor AI Card (Deep Emerald Identity) */}
+            <article className="rounded-2xl bg-gradient-to-br from-[#062D24] to-[#0B4437] text-white border border-[#185B49] p-7 sm:p-8 flex flex-col justify-between shadow-lg">
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-[#0D5B47] border border-[#24735D] text-[#E4CFA0] flex items-center justify-center shrink-0">
+                    <span className="w-11 h-11 rounded-xl bg-[#0F5544] border border-[#23715D] text-[#E5C991] flex items-center justify-center shrink-0">
                       <Activity className="w-5 h-5" />
-                    </div>
+                    </span>
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white">
                         Business Doctor AI
                       </h3>
-                      <p className="text-xs text-[#B6D0C7] mt-0.5">
-                        Operations &amp; Financial Health
+                      <p className="text-xs text-[#B9D4CA] mt-0.5">
+                        Guided Step-by-Step Business Health Review
                       </p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#E4CFA0] text-[#082F29] text-[11px] font-semibold shrink-0">
-                    Early Preview
+                  <span className="px-2.5 py-1 rounded-full bg-[#0F5544] text-[#E5C991] border border-[#257460] text-[11px] font-semibold shrink-0">
+                    Interactive
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm text-[#D7E6E0] leading-relaxed">
-                  Complete business health review with expense breakdown, risk flags, and a personalized 90-day action plan.
+                <p className="mt-4 text-sm text-[#D5E6DF] leading-relaxed">
+                  Answer everyday questions in plain language to inspect profit health, spot where money goes, check stock pressure, and get a practical 90-day plan.
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                  <ul className="sm:col-span-7 space-y-2.5 text-sm text-[#E7F1ED]">
-                    {[
-                      "Revenue & Profitability Analysis",
-                      "Expense & Cost Review",
-                      "Operational Risk Detection",
-                      "Growth Recommendations",
-                    ].map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-[#34D399] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Rising Bar Preview Graphic */}
-                  <div className="sm:col-span-5 rounded-xl bg-[#05241D]/70 border border-[#1B5747] p-4">
-                    <svg
-                      viewBox="0 0 160 88"
-                      aria-hidden="true"
-                      className="w-full h-auto"
-                    >
-                      <rect x="12" y="54" width="16" height="28" rx="3" fill="#1F6D58" />
-                      <rect x="38" y="42" width="16" height="40" rx="3" fill="#1F6D58" />
-                      <rect x="64" y="34" width="16" height="48" rx="3" fill="#2A8B6F" />
-                      <rect x="90" y="24" width="16" height="58" rx="3" fill="#34D399" />
-                      <rect x="116" y="14" width="16" height="68" rx="3" fill="#6EE7B7" />
-                      <path
-                        d="M16 46 Q68 28 124 8"
-                        fill="none"
-                        stroke="#E4CFA0"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
+                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#ECFDF5]">
+                  {[
+                    "Guided 4-Step Question Flow",
+                    "Money Breakdown & Risk Flags",
+                    "English / தமிழ் / Tanglish",
+                    "Your Next 30 & 90 Days",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-[#E5C991] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-[#175545] flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-7 pt-5 border-t border-[#1A5D4B] flex flex-wrap items-center justify-between gap-3">
                 <Link
-                  href="/ai-tools/business-doctor"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E4CFA0] hover:bg-[#DEC389] text-[#082F29] text-sm font-semibold transition-colors"
+                  href="/ai-tools/business-doctor/app"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E5C991] hover:bg-[#EDD8AC] text-[#062D24] text-sm font-bold transition-colors"
                 >
-                  <span>Explore Business Doctor AI</span>
+                  <span>Start New Analysis</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/ai-tools/business-doctor/app"
-                  className="text-xs font-medium text-[#D7E6E0] hover:text-white underline underline-offset-4"
+                  href="/ai-tools/business-doctor"
+                  className="text-xs font-medium text-[#E5C991] hover:underline underline-offset-4"
                 >
-                  Open App Workspace
+                  How It Works
                 </Link>
               </div>
             </article>
 
-            {/* Showcase 2: Profit Intelligence AI (Warm Ivory & Forest Green Identity) */}
-            <article className="rounded-2xl bg-white border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+            {/* Profit Intelligence AI Card (Pearl White & Champagne Border) */}
+            <article className="rounded-2xl bg-white border border-[#DED8CA] p-7 sm:p-8 flex flex-col justify-between shadow-sm">
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-[#F3EFE2] border border-[#E4CFA0] text-[#064E3B] flex items-center justify-center shrink-0">
+                    <span className="w-11 h-11 rounded-xl bg-[#F8F6F0] border border-[#E5C991] text-[#0B4437] flex items-center justify-center shrink-0">
                       <Layers className="w-5 h-5" />
-                    </div>
+                    </span>
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111827]">
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
                         Profit Intelligence AI
                       </h3>
                       <p className="text-xs text-[#64748B] mt-0.5">
-                        Pricing, Margins &amp; Break-Even
+                        Task-Guided Pricing, Discounts &amp; Break-Even
                       </p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#F3EFE2] text-[#064E3B] border border-[#E5DFC9] text-[11px] font-semibold shrink-0">
-                    Preview
+                  <span className="px-2.5 py-1 rounded-full bg-[#F8F6F0] text-[#0B4437] border border-[#DED5C0] text-[11px] font-semibold shrink-0">
+                    Interactive
                   </span>
                 </div>
 
                 <p className="mt-4 text-sm text-[#475569] leading-relaxed">
-                  Analyze selling prices, discounts, unit costs, and break-even volumes to evaluate profit improvement scenarios.
+                  Pick the exact question you want answered—calculate margin, check a discount offer, set the right selling price, or find break-even sales.
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                  {/* Donut Margin Preview Graphic */}
-                  <div className="sm:col-span-5 rounded-xl bg-[#FAF9F5] border border-[#E5E7EB] p-4 flex flex-col items-center justify-center">
-                    <svg
-                      viewBox="0 0 110 110"
-                      aria-hidden="true"
-                      className="w-24 h-24"
-                    >
-                      <circle
-                        cx="55"
-                        cy="55"
-                        r="40"
-                        fill="none"
-                        stroke="#E5E7EB"
-                        strokeWidth="12"
-                      />
-                      <circle
-                        cx="55"
-                        cy="55"
-                        r="40"
-                        fill="none"
-                        stroke="#064E3B"
-                        strokeWidth="12"
-                        strokeDasharray="175 251"
-                        strokeLinecap="round"
-                        transform="rotate(-90 55 55)"
-                      />
-                      <text
-                        x="55"
-                        y="52"
-                        textAnchor="middle"
-                        className="fill-[#111827] text-[14px] font-bold"
-                      >
-                        Margin
-                      </text>
-                      <text
-                        x="55"
-                        y="67"
-                        textAnchor="middle"
-                        className="fill-[#64748B] text-[9.5px]"
-                      >
-                        Sample View
-                      </text>
-                    </svg>
-                  </div>
-
-                  <ul className="sm:col-span-7 space-y-2.5 text-sm text-[#1E293B]">
-                    {[
-                      "Pricing Scenarios",
-                      "Break-even Analysis",
-                      "Discount Impact",
-                      "Profit Improvement",
-                    ].map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-[#064E3B] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#1E293B]">
+                  {[
+                    "Calculate My Profit",
+                    "Find Right Selling Price",
+                    "Check Discount Impact",
+                    "Break-Even Point Planner",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-[#0B4437] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
+              <div className="mt-7 pt-5 border-t border-[#ECE7DC] flex flex-wrap items-center justify-between gap-3">
                 <Link
-                  href="/ai-tools/profit-intelligence"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#064E3B] hover:bg-[#083B2E] text-white text-sm font-semibold transition-colors"
+                  href="/ai-tools/profit-intelligence/app"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B4437] hover:bg-[#062D24] text-white text-sm font-bold transition-colors"
                 >
-                  <span>Explore Profit Intelligence AI</span>
+                  <span>Choose a Task</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/ai-tools/profit-intelligence/app"
-                  className="text-xs font-medium text-[#064E3B] hover:underline underline-offset-4"
+                  href="/ai-tools/profit-intelligence"
+                  className="text-xs font-medium text-[#0B4437] hover:underline underline-offset-4"
                 >
-                  Open App Workspace
+                  How It Works
                 </Link>
               </div>
             </article>
@@ -480,40 +494,182 @@ export default function AIToolsHubPage() {
         </div>
       </section>
 
+      {/* ===== DISTINCT BUSINESS VERTICAL & INTELLIGENCE DOMAINS ===== */}
+      <section className="bg-white py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E6E0D4]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#16866B]">
+                INTELLIGENCE DOMAINS
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                Built Around Real Storefront Work
+              </h2>
+            </div>
+            <Link
+              href="/tools"
+              className="text-xs font-semibold text-[#0B4437] hover:underline underline-offset-4"
+            >
+              Need everyday PDF or Image utilities? Visit WISDO Tools →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {AI_DOMAIN_SHOWCASES.map((domain) => {
+              const Icon = domain.icon;
+              return (
+                <article
+                  key={domain.id}
+                  className="rounded-2xl bg-[#F8F6F0] border border-[#E5DFD2] overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="relative h-40 w-full overflow-hidden">
+                      <Image
+                        src={domain.image}
+                        alt={domain.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 25vw"
+                        className="object-cover object-top"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#062D24]/75 via-[#062D24]/15 to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+                          <Icon className="w-3.5 h-3.5 text-[#E5C991]" />
+                          <span>{domain.title}</span>
+                        </span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                            domain.verified
+                              ? "bg-[#E5C991] text-[#062D24]"
+                              : "bg-white/20 text-white"
+                          }`}
+                        >
+                          {domain.verified ? "Live" : "Coming Soon"}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#16866B]">
+                        {domain.subtitle}
+                      </p>
+                      <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">
+                        {domain.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-4 pb-4 pt-2">
+                    {domain.primaryAction ? (
+                      <Link
+                        href={domain.primaryAction.href}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B4437] hover:bg-[#062D24] text-white text-xs font-semibold transition-colors"
+                      >
+                        <span>{domain.primaryAction.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    ) : (
+                      <span className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-[#E5DFD2] text-[11px] font-medium text-[#64748B]">
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>In Verification Pipeline</span>
+                      </span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== COMPACT COMING SOON ROADMAP SECTION ===== */}
+      {comingSoonAiTools.length > 0 && (
+        <section className="py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-[#0F172A]">
+                  Upcoming Intelligence Capabilities (Coming Soon)
+                </h2>
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  Scheduled for future release after license, accuracy, and speed verification.
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-white border border-[#DED8CA] text-xs font-medium text-[#475569]">
+                {comingSoonAiTools.length} planned
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {comingSoonAiTools.map((tool) => (
+                <div
+                  key={tool.id}
+                  className="rounded-xl bg-white border border-[#E5DFD2] px-4 py-3 flex items-start justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#0F172A] truncate">
+                      {tool.name}
+                    </p>
+                    <p className="text-[11px] text-[#64748B] mt-0.5 line-clamp-2">
+                      {tool.tagline}
+                    </p>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-[#F8F6F0] border border-[#E5DFD2] text-[10px] font-semibold text-[#64748B] shrink-0">
+                    Soon
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <AdSlotPlaceholder
+                placement="marketplace_footer"
+                routePath="/ai-tools"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ===== BOTTOM TRUST & INDIAN SMB STRIP ===== */}
-      <section className="bg-[#063529] text-white border-t border-[#144739] py-8 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#062D24] text-white border-t border-[#165947] py-9 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-lg bg-[#0B4234] border border-[#1E5C4B] text-[#DEC88E] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#0B4437] border border-[#1E5B4B] text-[#E5C991] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Your data stays private and secure.
+                Your business data stays private.
               </h3>
-              <p className="text-xs text-[#B8CFC7] mt-0.5 leading-relaxed">
-                Preview calculations run locally inside your browser session and are not stored or transmitted.
+              <p className="text-xs text-[#B9D4CA] mt-0.5 leading-relaxed">
+                Financial analysis runs inside your browser session and is never uploaded or stored without your explicit action.
               </p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 md:border-l md:border-[#195344] md:pl-8">
-            <div className="w-10 h-10 rounded-lg bg-[#0B4234] border border-[#1E5C4B] text-[#DEC88E] flex items-center justify-center shrink-0">
+          <div className="flex items-start gap-3.5 md:border-l md:border-[#165947] md:pl-8">
+            <div className="w-10 h-10 rounded-lg bg-[#0B4437] border border-[#1E5B4B] text-[#E5C991] flex items-center justify-center shrink-0">
               <Store className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Built for Indian Businesses.
+                Tailored for Indian SMBs (₹).
               </h3>
-              <p className="text-xs text-[#B8CFC7] mt-0.5 leading-relaxed">
-                Retail, Salon, Restaurant, Bakery, Grocery, Wholesale, Manufacturing, and Service businesses (₹).
+              <p className="text-xs text-[#B9D4CA] mt-0.5 leading-relaxed">
+                Supports Clothing Stores, Supermarkets, Grocery, Salons, Bakeries, Wholesalers, Manufacturing, and Services.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto mt-6 pt-5 border-t border-[#144739] text-[11.5px] text-[#A9C2B9]">
-          Preview disclosure: Financial ratios, break-even calculations, and structured business diagnostics run deterministically on your entered figures. Historical sales forecasting and automated machine-learning insights remain disabled until validated with real historical data.
+        <div className="max-w-7xl mx-auto mt-6 pt-5 border-t border-[#144D3D] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#A8C8BC]">
+          <span>
+            Disclosure: Metrics, break-even calculations, and guidance use exact formulas and grounded SMB rules. Future ML forecasting stays inactive until verified with historical records.
+          </span>
+          <Link href="/ai-tools/admin" className="text-[#E5C991] hover:underline">
+            Governance Console
+          </Link>
         </div>
       </section>
     </div>

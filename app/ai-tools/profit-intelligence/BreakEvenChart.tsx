@@ -69,16 +69,16 @@ export function BreakEvenChart({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-4">
           <span className="inline-flex items-center gap-1.5 font-medium text-[#111827]">
-            <span className="w-3 h-0.5 bg-[#059669] inline-block" />
+            <span className="w-3 h-0.5 bg-[#16866B] inline-block" />
             Revenue
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium text-[#475569]">
-            <span className="w-3 h-0.5 bg-[#D97706] inline-block" />
+            <span className="w-3 h-0.5 bg-[#C59B47] inline-block" />
             Total Cost
           </span>
         </div>
         {breakEvenUnitsRounded !== null && (
-          <span className="px-2 py-0.5 rounded bg-[#082F29] text-white text-[11px] font-semibold tabular-nums">
+          <span className="px-2.5 py-0.5 rounded bg-[#062D24] text-[#E5C991] text-[11px] font-semibold tabular-nums">
             Break-even: {formatNumber(breakEvenUnitsRounded)} units
           </span>
         )}
@@ -116,28 +116,28 @@ export function BreakEvenChart({
           {showBe && beX !== null && beY !== null && (
             <polygon
               points={`${beX},${beY} ${xMax},${yRevMax} ${xMax},${yCostMax}`}
-              fill="rgba(5, 150, 105, 0.10)"
+              fill="rgba(22, 134, 107, 0.14)"
             />
           )}
 
-          {/* Total Cost Line (Warm Amber matching reference) */}
+          {/* Total Cost Line (Warm Champagne Gold) */}
           <line
             x1={x0}
             y1={yCost0}
             x2={xMax}
             y2={yCostMax}
-            stroke="#D97706"
+            stroke="#C59B47"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
 
-          {/* Revenue Line (Emerald Green matching reference) */}
+          {/* Revenue Line (Emerald Green) */}
           <line
             x1={x0}
             y1={yRev0}
             x2={xMax}
             y2={yRevMax}
-            stroke="#059669"
+            stroke="#16866B"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
@@ -150,7 +150,7 @@ export function BreakEvenChart({
                 y1={beY}
                 x2={beX}
                 y2={padT + plotH}
-                stroke="#064E3B"
+                stroke="#062D24"
                 strokeWidth="1"
                 strokeDasharray="3 3"
               />
@@ -158,7 +158,7 @@ export function BreakEvenChart({
                 cx={beX}
                 cy={beY}
                 r="5"
-                fill="#064E3B"
+                fill="#062D24"
                 stroke="#ffffff"
                 strokeWidth="2"
               />
@@ -177,7 +177,7 @@ export function BreakEvenChart({
             x={toX(Math.min(maxVolume, Math.max(0, currentVolume)))}
             y={H - 8}
             textAnchor="middle"
-            className="fill-[#064E3B] text-[10px] font-semibold"
+            className="fill-[#0B4437] text-[10px] font-semibold"
           >
             Current ({formatNumber(currentVolume)})
           </text>

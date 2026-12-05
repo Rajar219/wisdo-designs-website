@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "scripts/**",
     "scratch/**",
+    "public/pdf.worker.min.mjs",
   ]),
 ]);
 

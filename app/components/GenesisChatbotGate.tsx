@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { isGenesisChatbotEnabled } from "../lib/genesis-config";
 
 const GenesisChatbotWidget = dynamic(() => import("./GenesisChatbotWidget"), {
@@ -8,7 +9,11 @@ const GenesisChatbotWidget = dynamic(() => import("./GenesisChatbotWidget"), {
 });
 
 export default function GenesisChatbotGate() {
-  if (!isGenesisChatbotEnabled()) {
+  const pathname = usePathname();
+  const isToolsOrAiPlatform =
+    pathname.startsWith("/tools") || pathname.startsWith("/ai-tools");
+
+  if (!isGenesisChatbotEnabled() || isToolsOrAiPlatform) {
     return null;
   }
 

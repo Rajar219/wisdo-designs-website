@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/private/",
         "/api/",
-        "/ai-tools/business-doctor/app",
-        "/ai-tools/profit-intelligence/app",
+        "/ai-tools/*/app",
+        "/ai-tools/admin",
       ],
     },
     sitemap: "https://wisdodesigns.com/sitemap.xml",
