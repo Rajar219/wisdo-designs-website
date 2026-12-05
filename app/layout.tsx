@@ -1,9 +1,8 @@
 import "./globals.css";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
+import AppChrome from "./components/AppChrome";
 import GenesisChatbotSlot from "./components/GenesisChatbotSlot";
 import { Metadata } from "next";
-import { Outfit, Orbitron } from "next/font/google";
+import { Outfit, Orbitron, Inter, Playfair_Display, Mukta_Malar } from "next/font/google";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -17,6 +16,28 @@ const orbitron = Orbitron({
   weight: ["500", "600", "700", "800"],
   display: "swap",
   variable: "--font-orbitron",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-editorial",
+});
+
+const muktaMalar = Mukta_Malar({
+  subsets: ["tamil", "latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-tamil",
 });
 
 export const metadata: Metadata = {
@@ -85,7 +106,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${orbitron.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${orbitron.variable} ${inter.variable} ${playfair.variable} ${muktaMalar.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -165,17 +186,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased text-slate-800 bg-slate-50 relative min-h-screen selection:bg-emerald-500/30 font-sans">
-        <div className="bg-mesh" />
-        <div className="glow-orb bg-emerald-200/40 w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] top-[-100px] left-[-100px] sm:left-[-200px]" />
-        <div className="glow-orb bg-teal-100/40 w-[300px] h-[300px] sm:w-[450px] sm:h-[450px] lg:w-[600px] lg:h-[600px] top-[40%] right-[-50px] sm:right-[-100px]" />
-        
-        <div className="relative z-10 flex flex-col min-h-[100dvh]">
-          <Navbar />
-          <main className="flex-1 w-full flex flex-col">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <AppChrome>{children}</AppChrome>
         <GenesisChatbotSlot />
       </body>
     </html>

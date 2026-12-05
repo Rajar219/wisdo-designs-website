@@ -5,7 +5,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/private/"],
+      disallow: [
+        "/private/",
+        "/api/",
+        "/ai-tools/business-doctor/app",
+        "/ai-tools/profit-intelligence/app",
+      ],
     },
     sitemap: "https://wisdodesigns.com/sitemap.xml",
   };

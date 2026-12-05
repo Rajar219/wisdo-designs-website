@@ -13,6 +13,7 @@ import {
   Users,
   FileText,
   MessageCircle,
+  Cpu,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,6 +25,7 @@ export default function Navbar() {
   const [expandedMenus, setExpandedMenus] = useState<{ [key: string]: boolean }>({
     services: false,
     solutions: false,
+    "ai-tools": false,
   });
   const pathname = usePathname();
 
@@ -94,6 +96,17 @@ export default function Navbar() {
       ],
     },
     {
+      id: "ai-tools",
+      label: "AI Tools",
+      href: "/ai-tools",
+      icon: Cpu,
+      children: [
+        { label: "WISDO AI Tools Hub", href: "/ai-tools" },
+        { label: "Business Doctor AI", href: "/ai-tools/business-doctor" },
+        { label: "Profit Intelligence AI", href: "/ai-tools/profit-intelligence" },
+      ],
+    },
+    {
       id: "portfolio",
       label: "Our Work",
       href: "/portfolio",
@@ -131,6 +144,9 @@ export default function Navbar() {
     }
     if (item.href === "/solutions") {
       return pathname.startsWith("/solutions");
+    }
+    if (item.href === "/ai-tools") {
+      return pathname.startsWith("/ai-tools");
     }
     return pathname === item.href;
   };
@@ -250,7 +266,7 @@ export default function Navbar() {
             </Link>
 
             {/* Nav Links */}
-            <div className="flex items-center gap-6 xl:gap-8 font-medium text-slate-500">
+            <div className="flex items-center gap-4 xl:gap-7 font-medium text-sm xl:text-[15px] text-slate-500 whitespace-nowrap">
               <Link
                 href="/"
                 className={`relative transition-colors duration-300 group py-2 ${
@@ -297,6 +313,27 @@ export default function Navbar() {
                 <span
                   className={`absolute bottom-0 left-0 h-[2px] bg-emerald-600 rounded-full transition-all duration-300 ${
                     pathname === "/solutions"
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </Link>
+
+              <Link
+                href="/ai-tools"
+                className={`relative transition-colors duration-300 group py-2 inline-flex items-center gap-1.5 ${
+                  pathname.startsWith("/ai-tools")
+                    ? "text-emerald-600 font-bold"
+                    : "hover:text-emerald-600"
+                }`}
+              >
+                <span>AI Tools</span>
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                  Preview
+                </span>
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] bg-emerald-600 rounded-full transition-all duration-300 ${
+                    pathname.startsWith("/ai-tools")
                       ? "w-full"
                       : "w-0 group-hover:w-full"
                   }`}

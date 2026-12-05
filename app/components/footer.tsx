@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="relative bg-white border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 lg:gap-10 mb-14 sm:mb-16 lg:mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 mb-14 sm:mb-16 lg:mb-20">
           
           {/* Brand & Contact */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-3.5 lg:pr-8">
@@ -63,6 +63,14 @@ export default function Footer() {
             <Link href="/services" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium flex items-center justify-center md:justify-start gap-2 group">
               Digital Marketing <ExternalLink className="w-3.5 h-3.5 hidden md:block opacity-0 group-hover:opacity-100 transition-opacity" />
             </Link>
+          </div>
+
+          {/* AI Tools */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4 md:gap-5">
+            <p className="font-bold text-slate-900 mb-1 md:mb-2 font-sans tracking-wide text-lg">AI Tools</p>
+            <Link href="/ai-tools" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">WISDO AI Tools</Link>
+            <Link href="/ai-tools/business-doctor" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">Business Doctor AI</Link>
+            <Link href="/ai-tools/profit-intelligence" className="text-slate-500 hover:text-emerald-600 transition-colors text-base font-medium">Profit Intelligence AI</Link>
           </div>
 
           {/* Quick Links */}
