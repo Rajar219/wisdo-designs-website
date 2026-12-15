@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { AI_TOOLS_I18N, type AIToolsLanguage } from "../../lib/ai-tools/i18n";
+import { WISDO_CONTACT } from "../../lib/contact-config";
 
 export type WorkspaceComplexityMode = "simple" | "advanced";
 
@@ -586,6 +587,16 @@ export function WorkspaceShell({
                 <div>
                   <p className="font-bold text-[#0F172A]">{helpTitle}</p>
                   <p className="text-[#475569] mt-0.5">{helpDescription}</p>
+                  <p className="text-[#475569] mt-1">
+                    Support:{" "}
+                    <a href={WISDO_CONTACT.telHref} className="font-semibold text-[#0B4437] hover:underline">
+                      {WISDO_CONTACT.phoneDisplay}
+                    </a>{" "}
+                    ·{" "}
+                    <a href={WISDO_CONTACT.mailtoHref} className="font-semibold text-[#0B4437] hover:underline">
+                      {WISDO_CONTACT.email}
+                    </a>
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-3 shrink-0">

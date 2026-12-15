@@ -2,6 +2,7 @@ import { ExternalLink, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import TrackedLink from "./TrackedLink";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export default function Footer() {
   return (
@@ -24,18 +25,18 @@ export default function Footer() {
             <div className="space-y-4 mt-2 md:mt-4 w-full flex flex-col items-center md:items-start">
               <div className="flex items-center md:items-start gap-3 text-slate-600 text-sm font-medium">
                 <MapPin className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>Chennai, India</span>
+                <span>{WISDO_CONTACT.locationShort}</span>
               </div>
-              <a href="mailto:wisdotech1@gmail.com" className="flex items-center gap-3 text-slate-600 text-sm font-medium hover:text-emerald-600 transition-colors">
+              <a href={WISDO_CONTACT.mailtoHref} className="flex items-center gap-3 text-slate-600 text-sm font-medium hover:text-emerald-600 transition-colors">
                 <Mail className="w-5 h-5 text-emerald-600 shrink-0" />
-                wisdotech1@gmail.com
+                {WISDO_CONTACT.email}
               </a>
-              <a href="tel:+919787362199" className="hidden md:flex items-center gap-3 text-slate-600 text-sm font-medium hover:text-emerald-600 transition-colors">
+              <a href={WISDO_CONTACT.telHref} className="flex items-center gap-3 text-slate-600 text-sm font-medium hover:text-emerald-600 transition-colors">
                 <Phone className="w-5 h-5 text-emerald-600 shrink-0" />
-                +91 9787362199
+                {WISDO_CONTACT.phoneDisplay}
               </a>
               <TrackedLink 
-                href="/api/whatsapp" 
+                href={WISDO_CONTACT.whatsappRoutePath} 
                 eventName="whatsapp_click"
                 eventPayload={{ location: "footer" }}
                 target="_blank" 

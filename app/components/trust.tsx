@@ -1,6 +1,7 @@
-import { MessageCircle, ArrowRight, Mail } from "lucide-react";
+import { MessageCircle, ArrowRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import TrackedLink from "./TrackedLink";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export default function Trust() {
   return (
@@ -29,7 +30,7 @@ export default function Trust() {
           </Link>
 
           <TrackedLink
-            href="/api/whatsapp"
+            href={WISDO_CONTACT.whatsappRoutePath}
             eventName="whatsapp_click"
             eventPayload={{ location: "trust_section" }}
             target="_blank"
@@ -40,10 +41,10 @@ export default function Trust() {
           </TrackedLink>
         </div>
 
-        {/* WhatsApp & Email fallback anchors */}
+        {/* WhatsApp, Phone & Email fallback anchors */}
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 items-center justify-center text-slate-300 text-sm font-semibold">
           <TrackedLink
-            href="/api/whatsapp"
+            href={WISDO_CONTACT.whatsappRoutePath}
             eventName="whatsapp_click"
             eventPayload={{ location: "trust_links" }}
             target="_blank"
@@ -55,11 +56,19 @@ export default function Trust() {
           </TrackedLink>
           <span className="text-white/20 hidden sm:inline">|</span>
           <a
-            href="mailto:wisdotech1@gmail.com"
+            href={WISDO_CONTACT.telHref}
+            className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
+          >
+            <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{WISDO_CONTACT.phoneDisplay}</span>
+          </a>
+          <span className="text-white/20 hidden sm:inline">|</span>
+          <a
+            href={WISDO_CONTACT.mailtoHref}
             className="flex items-center gap-1.5 hover:text-emerald-400 transition-colors"
           >
             <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Email: wisdotech1@gmail.com</span>
+            <span>Email: {WISDO_CONTACT.email}</span>
           </a>
         </div>
       </div>

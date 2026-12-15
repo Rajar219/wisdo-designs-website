@@ -189,9 +189,9 @@ import {
   detectAcademicWorkRequest,
   ACADEMIC_WORK_BLOCKED_MESSAGE,
 } from "../lib/security";
+import { WISDO_CONTACT, buildWhatsAppDirectUrl } from "../lib/contact-config";
 
-const OFFICIAL_EMAIL = "wisdotech1@gmail.com";
-const OFFICIAL_WHATSAPP_NUMBER = "919787362199";
+const OFFICIAL_EMAIL = WISDO_CONTACT.email;
 
 function InteractiveProjectEnquiry() {
   const searchParams = useSearchParams();
@@ -507,7 +507,7 @@ Email Address: ${email.trim() || "Not provided"}`;
     if (!validateSharedEnquiry()) return;
 
     // WhatsApp URL with structured brief
-    const waUrl = `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(structuredBrief)}`;
+    const waUrl = buildWhatsAppDirectUrl(structuredBrief);
 
     if (typeof window !== "undefined") {
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -1901,7 +1901,7 @@ Email Address: ${email.trim() || "Not provided"}`;
 
                 <div className="flex flex-col gap-2.5 pt-2">
                   <a
-                    href={`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(structuredBrief)}`}
+                    href={buildWhatsAppDirectUrl(structuredBrief)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"

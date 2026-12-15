@@ -1,6 +1,7 @@
 import "./globals.css";
 import AppChrome from "./components/AppChrome";
 import GenesisChatbotSlot from "./components/GenesisChatbotSlot";
+import { WISDO_CONTACT } from "./lib/contact-config";
 import { Metadata } from "next";
 import { Outfit, Orbitron, Inter, Playfair_Display, Mukta_Malar } from "next/font/google";
 
@@ -126,9 +127,9 @@ export default function RootLayout({
                 ],
                 "contactPoint": {
                   "@type": "ContactPoint",
-                  "telephone": "+91-9787362199",
+                  "telephone": WISDO_CONTACT.phoneE164,
                   "contactType": "customer service",
-                  "email": "wisdotech1@gmail.com",
+                  "email": WISDO_CONTACT.email,
                   "areaServed": "IN",
                   "availableLanguage": ["en"]
                 }
@@ -153,7 +154,8 @@ export default function RootLayout({
                 "image": "https://wisdodesigns.com/logo-transparent.png",
                 "@id": "https://wisdodesigns.com/#localbusiness",
                 "url": "https://wisdodesigns.com",
-                "telephone": "+919787362199",
+                "telephone": WISDO_CONTACT.phoneE164,
+                "email": WISDO_CONTACT.email,
                 "priceRange": "$$",
                 "address": {
                   "@type": "PostalAddress",

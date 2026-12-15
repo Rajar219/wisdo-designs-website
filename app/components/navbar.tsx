@@ -16,11 +16,13 @@ import {
   Cpu,
   Search,
   Wrench,
+  Phone,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { GlobalToolSearchModal } from "./GlobalToolSearchModal";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -742,18 +744,21 @@ export default function Navbar() {
                 </Link>
               </div>
 
-              {/* Quick Contact Info Strip — Email & Location (No Phone Number) */}
-              <div className="flex items-center justify-between text-[10.5px] text-slate-700 font-medium px-1">
-                <span className="flex items-center gap-1.5 text-slate-600 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  Chennai, IN
-                </span>
+              {/* Quick Contact Info Strip — Phone & Email */}
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10.5px] text-slate-700 font-medium px-1">
                 <a
-                  href="mailto:wisdotech1@gmail.com"
+                  href={WISDO_CONTACT.telHref}
+                  className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-slate-700 font-medium"
+                >
+                  <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
+                  {WISDO_CONTACT.phoneDisplay}
+                </a>
+                <a
+                  href={WISDO_CONTACT.mailtoHref}
                   className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-slate-700 font-medium"
                 >
                   <Mail className="w-3 h-3 text-emerald-600 shrink-0" />
-                  wisdotech1@gmail.com
+                  {WISDO_CONTACT.email}
                 </a>
               </div>
             </div>

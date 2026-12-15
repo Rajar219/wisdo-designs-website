@@ -1,7 +1,8 @@
 import { detectJobSeekingIntent, HIRING_BLOCKED_MESSAGE } from "./hiring-blocker";
+import { WISDO_CONTACT, buildWhatsAppDirectUrl } from "./contact-config";
 
-export const OFFICIAL_WHATSAPP_NUMBER = "919787362199";
-export const OFFICIAL_EMAIL = "wisdotech1@gmail.com";
+export const OFFICIAL_WHATSAPP_NUMBER = WISDO_CONTACT.whatsappDigits;
+export const OFFICIAL_EMAIL = WISDO_CONTACT.email;
 
 export const LINK_POLICY_REJECT_MESSAGE =
   "For security and privacy, web links and external URLs are not permitted in enquiry messages. Please describe your project requirements or reference designs in words without including web links.";
@@ -266,7 +267,7 @@ export function buildSafeWhatsAppUrl(data: {
   }
 
   const plainText = lines.join("\n");
-  return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(plainText)}`;
+  return buildWhatsAppDirectUrl(plainText);
 }
 
 /**

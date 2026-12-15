@@ -8,6 +8,7 @@ import {
   Mail,
   MessageCircle,
   MapPin,
+  Phone,
   Send,
   Loader2,
   Compass,
@@ -25,6 +26,7 @@ import {
   buildSafeGmailComposeUrl,
   OFFICIAL_EMAIL,
 } from "../lib/security";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 
 function ContactFormContent() {
@@ -382,6 +384,27 @@ function ContactFormContent() {
                     </div>
                   </a>
 
+                  {/* Official Phone */}
+                  <a
+                    href={WISDO_CONTACT.telHref}
+                    className="p-4 sm:p-4.5 rounded-2xl bg-white/90 hover:bg-white border border-emerald-100/90 hover:border-emerald-300 transition-all duration-300 flex items-start gap-3.5 group shadow-[0_4px_20px_-4px_rgba(5,150,105,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(5,150,105,0.12)] block backdrop-blur-md"
+                  >
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 border border-emerald-200/60 shadow-2xs mt-0.5">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                        Official Business Phone
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                        {WISDO_CONTACT.phoneDisplay}
+                      </p>
+                      <span className="text-xs text-slate-500 font-medium mt-0.5 block">
+                        Direct call · Mon–Sat, 9 AM – 6 PM IST
+                      </span>
+                    </div>
+                  </a>
+
                   {/* Official WhatsApp */}
                   <button
                     type="button"
@@ -396,7 +419,7 @@ function ContactFormContent() {
                         Official WhatsApp Response
                       </span>
                       <p className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                        +91 9787362199
+                        {WISDO_CONTACT.phoneDisplay}
                       </p>
                       <span className="text-xs text-slate-500 font-medium mt-0.5 block">
                         Quick enquiry &amp; project consultation

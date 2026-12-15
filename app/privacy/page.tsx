@@ -2,6 +2,7 @@ import { Shield } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { LegalPageShell } from "../components/LegalPageShell";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -126,12 +127,19 @@ export default function PrivacyPage() {
         <p>
           For access, correction, erasure, consent withdrawal, or complaints, contact{" "}
           <a
-            href="mailto:wisdotech1@gmail.com"
+            href={WISDO_CONTACT.mailtoHref}
             className="text-[#0B4437] font-semibold hover:underline"
           >
-            wisdotech1@gmail.com
+            {WISDO_CONTACT.email}
           </a>{" "}
-          or see our{" "}
+          or call/WhatsApp{" "}
+          <a
+            href={WISDO_CONTACT.telHref}
+            className="text-[#0B4437] font-semibold hover:underline"
+          >
+            {WISDO_CONTACT.phoneDisplay}
+          </a>
+          , or see our{" "}
           <Link href="/grievance-support" className="text-[#0B4437] font-semibold hover:underline">
             Grievance &amp; Support
           </Link>{" "}

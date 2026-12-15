@@ -2,6 +2,7 @@ import { FileText } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { LegalPageShell } from "../components/LegalPageShell";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -104,8 +105,12 @@ export default function TermsPage() {
             Refund &amp; Cancellation Terms
           </Link>
           . Questions or complaints may be addressed to{" "}
-          <a href="mailto:wisdotech1@gmail.com" className="text-[#0B4437] font-semibold hover:underline">
-            wisdotech1@gmail.com
+          <a href={WISDO_CONTACT.mailtoHref} className="text-[#0B4437] font-semibold hover:underline">
+            {WISDO_CONTACT.email}
+          </a>{" "}
+          or{" "}
+          <a href={WISDO_CONTACT.telHref} className="text-[#0B4437] font-semibold hover:underline">
+            {WISDO_CONTACT.phoneDisplay}
           </a>
           .
         </p>

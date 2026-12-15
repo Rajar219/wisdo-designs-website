@@ -46,7 +46,8 @@ For project inquiries or collaborations:
 
 * 📍 Location: Chennai, India
 * 📧 Email: [wisdotech1@gmail.com](mailto:wisdotech1@gmail.com)
-* 💬 WhatsApp: +91 9787362199
+* 📞 Phone: [+91 83000 89594](tel:+918300089594)
+* 💬 WhatsApp: [+91 83000 89594](https://wa.me/918300089594)
 
 ## License
 

@@ -2,6 +2,7 @@ import { MonitorPlay, Smartphone, Database, Bot, Receipt, AppWindow, Cpu, Packag
 import { Metadata } from "next";
 import Link from "next/link";
 import TrackedLink from "../components/TrackedLink";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -138,7 +139,9 @@ export default function ServicesPage() {
               "serviceType": "Website Design and Development",
               "provider": {
                 "@type": "LocalBusiness",
-                "name": "Wisdo Tech"
+                "name": WISDO_CONTACT.brandName,
+                "telephone": WISDO_CONTACT.phoneE164,
+                "email": WISDO_CONTACT.email
               }
             },
             {
@@ -147,7 +150,9 @@ export default function ServicesPage() {
               "serviceType": "Digital Marketing Services",
               "provider": {
                 "@type": "LocalBusiness",
-                "name": "Wisdo Tech"
+                "name": WISDO_CONTACT.brandName,
+                "telephone": WISDO_CONTACT.phoneE164,
+                "email": WISDO_CONTACT.email
               }
             }
           ])
@@ -259,7 +264,7 @@ export default function ServicesPage() {
           <div className="mt-20 sm:mt-24 text-center border-t border-slate-200/50 pt-12 sm:pt-16">
             <p className="text-xl text-slate-500 font-medium mb-6">Not sure which service you need?</p>
             <TrackedLink
-              href="/api/whatsapp"
+              href={WISDO_CONTACT.whatsappRoutePath}
               eventName="whatsapp_click"
               eventPayload={{ location: "services_global_cta" }}
               target="_blank"

@@ -1,6 +1,7 @@
 import { LifeBuoy } from "lucide-react";
 import { Metadata } from "next";
 import { LegalPageShell } from "../components/LegalPageShell";
+import { WISDO_CONTACT } from "../lib/contact-config";
 
 export const metadata: Metadata = {
   title: "Grievance & Support",
@@ -26,14 +27,32 @@ export default function GrievanceSupportPage() {
         <p>
           <strong>Official Email:</strong>{" "}
           <a
-            href="mailto:wisdotech1@gmail.com"
+            href={WISDO_CONTACT.mailtoHref}
             className="text-[#0B4437] font-bold hover:underline"
           >
-            wisdotech1@gmail.com
+            {WISDO_CONTACT.email}
           </a>
         </p>
         <p>
-          <strong>Operating Location:</strong> Chennai, Tamil Nadu, India
+          <strong>Official Phone / WhatsApp:</strong>{" "}
+          <a
+            href={WISDO_CONTACT.telHref}
+            className="text-[#0B4437] font-bold hover:underline"
+          >
+            {WISDO_CONTACT.phoneDisplay}
+          </a>{" "}
+          ·{" "}
+          <a
+            href={WISDO_CONTACT.whatsappBaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#0B4437] font-bold hover:underline"
+          >
+            Chat on WhatsApp
+          </a>
+        </p>
+        <p>
+          <strong>Operating Location:</strong> {WISDO_CONTACT.locationShort} ({WISDO_CONTACT.regionCoverage})
         </p>
         <p className="text-xs text-slate-500 pt-2 border-t border-slate-200">
           Pending Founder Confirmation: Named Grievance Officer contact details, formal business registration classification, and registered postal address will be published prior to paid commercial launch under Indian IT/DPDP Rules.
