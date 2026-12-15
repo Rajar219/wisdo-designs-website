@@ -24,11 +24,11 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  --primary: #059669; /* Professional Emerald Green */
-  --primary-glow: rgba(5, 150, 105, 0.25);
-  --accent-seasonal: #059669; /* Seasonal Emerald Green from official artwork */
-  --accent-seasonal-dark: #065f46;
-  --accent-seasonal-glow: rgba(5, 150, 105, 0.2);
+  --primary: #214fcb; 
+  --primary-glow: rgba(33, 79, 203, 0.25);
+  --accent-seasonal: #214fcb; 
+  --accent-seasonal-dark: #122e76;
+  --accent-seasonal-glow: rgba(33, 79, 203, 0.2);
 }
 
 html,
@@ -48,7 +48,7 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 32px 0 rgba(5, 150, 105, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(33, 79, 203, 0.05);
 }
 
 .glass-nav {
@@ -71,14 +71,14 @@ body {
 @media (hover: hover) {
   .glass-card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px -10px rgba(5, 150, 105, 0.12);
+    box-shadow: 0 20px 40px -10px rgba(33, 79, 203, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.9);
   }
 }
 
 /* Premium Typography Gradients */
 .text-gradient {
-  background: linear-gradient(135deg, #0f172a 20%, #059669 100%);
+  background: linear-gradient(135deg, #0f172a 20%, #214fcb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -95,8 +95,8 @@ body {
   background-color: #f8fafc;
   background-image: 
     radial-gradient(at 0% 0%, hsla(215,25%,27%,0.03) 0, transparent 50%), 
-    radial-gradient(at 50% 0%, hsla(160,84%,39%,0.04) 0, transparent 50%), 
-    radial-gradient(at 100% 0%, hsla(166,72%,40%,0.03) 0, transparent 50%);
+    radial-gradient(at 50% 0%, hsla(220,84%,39%,0.04) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(220,72%,40%,0.03) 0, transparent 50%);
 }
 
 .glow-orb {
@@ -133,4 +133,51 @@ body {
   min-width: 100%;
   animation: scroll 15s linear infinite;
   will-change: transform;
+}
+
+/* Shared brand accents for existing Tailwind utilities */
+@theme {
+  --color-emerald-50: #eff5ff;
+  --color-emerald-100: #dceaff;
+  --color-emerald-200: #bfd6ff;
+  --color-emerald-300: #95baff;
+  --color-emerald-400: #638fff;
+  --color-emerald-500: #396bed;
+  --color-emerald-600: #214fcb;
+  --color-emerald-700: #193fa8;
+  --color-emerald-800: #173683;
+  --color-emerald-900: #122e66;
+  --color-emerald-950: #091c40;
+}
+
+.wisdo-hero {
+  background: radial-gradient(ellipse at 82% 38%, #dbe8ff, transparent 50%), linear-gradient(115deg,#fffdf8,#f5f8ff);
+  padding: clamp(115px,11vw,168px) 6vw 0;
+  color: #0b2046;
+}
+.wisdo-intro, .wisdo-links { max-width: 1280px; margin: auto; display: grid; align-items: center; }
+.wisdo-intro { grid-template-columns: 56% 44%; padding-bottom: 4vw; }
+.wisdo-label { font: 700 13px/1.5 var(--font-orbitron),sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.wisdo-label::before { content: ""; display: inline-block; width: 42px; height: 3px; background: #bd8e42; vertical-align: middle; margin-right: 15px; }
+.wisdo-intro h1 { font-size: clamp(36px,5.75vw,83px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; margin: 26px 0; }
+.wisdo-intro em { font-family: var(--font-editorial), Georgia, serif; font-weight: 500; color: #214fcb; }
+.wisdo-summary { max-width: 490px; color: #41526d; font-size: clamp(17px,1.45vw,21px); line-height: 1.55; }
+.wisdo-wave { width: 100%; }
+.wisdo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.wisdo-hero a { display: flex; align-items: center; gap: 12px; font-weight: 600; transition: background .2s,color .2s; }
+.wisdo-actions a { border: 1px solid #bac9e0; padding: 15px 22px; border-radius: 10px; }
+.wisdo-actions a:first-child { background: #214fcb; color: white; border-color: transparent; }
+.wisdo-actions a:hover { background: #0b2046; color: white; }
+.wisdo-links { grid-template-columns: repeat(3,1fr); border-top: 1px solid #c3cfe3; }
+.wisdo-links a { justify-content: space-between; padding: 26px 7%; font-size: 18px; }
+.wisdo-links a:hover { color: #214fcb; background: #ffffff90; }
+.wisdo-links svg { transform: rotate(-45deg); color: #214fcb; }
+@media(max-width: 900px) {
+  .wisdo-intro, .wisdo-links { grid-template-columns: 1fr; }
+  .wisdo-intro h1 { font-size: clamp(30px,9.5vw,68px); }
+  .wisdo-wave { max-width: 320px; margin: 12px auto 0; }
+  .wisdo-links a { padding: 17px 0; border-bottom: 1px solid #dbe3ef; }
+}
+@media(max-width: 530px) {
+  .wisdo-actions a { width: 100%; justify-content: center; }
 }
