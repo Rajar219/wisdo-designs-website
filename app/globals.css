@@ -151,31 +151,47 @@ body {
 }
 
 .wisdo-hero {
-  background: radial-gradient(ellipse at 82% 38%, #dbe8ff, transparent 50%), linear-gradient(115deg,#fffdf8,#f5f8ff);
-  padding: clamp(115px,11vw,168px) 6vw 0;
-  color: #0b2046;
+  background: #fafafd;
+  color: #091b33;
 }
-.wisdo-intro, .wisdo-links { max-width: 1280px; margin: auto; display: grid; align-items: center; }
-.wisdo-intro { grid-template-columns: 56% 44%; padding-bottom: 4vw; }
-.wisdo-label { font: 700 13px/1.5 var(--font-orbitron),sans-serif; letter-spacing: .22em; text-transform: uppercase; }
-.wisdo-label::before { content: ""; display: inline-block; width: 42px; height: 3px; background: #bd8e42; vertical-align: middle; margin-right: 15px; }
-.wisdo-intro h1 { font-size: clamp(36px,5.75vw,83px); font-weight: 600; letter-spacing: -.055em; line-height: 1.06; margin: 26px 0; }
-.wisdo-intro em { font-family: var(--font-editorial), Georgia, serif; font-weight: 500; color: #214fcb; }
-.wisdo-summary { max-width: 490px; color: #41526d; font-size: clamp(17px,1.45vw,21px); line-height: 1.55; }
-.wisdo-wave { width: 100%; }
-.wisdo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.wisdo-hero a { display: flex; align-items: center; gap: 12px; font-weight: 600; transition: background .2s,color .2s; }
-.wisdo-actions a { border: 1px solid #bac9e0; padding: 15px 22px; border-radius: 10px; }
-.wisdo-actions a:first-child { background: #214fcb; color: white; border-color: transparent; }
-.wisdo-actions a:hover { background: #0b2046; color: white; }
-.wisdo-links { grid-template-columns: repeat(3,1fr); border-top: 1px solid #c3cfe3; }
+.wisdo-intro {
+  background: #f7f8fc url("/pearl-waves.svg") center bottom / 100% 100% no-repeat;
+  padding: clamp(120px,10vw,184px) max(7vw, (100vw - 1360px)/2) clamp(150px,14vw,300px);
+}
+.wisdo-intro > div { max-width: min(55vw, 820px); }
+.wisdo-label { font-weight: 600; letter-spacing: .38em; text-transform: uppercase; }
+.wisdo-label::before { content: ""; display: inline-block; width: 42px; height: 2px; background: linear-gradient(90deg,#ffdb8a,#95601e); vertical-align: middle; margin-right: 16px; }
+.wisdo-intro h1 { font-size: clamp(38px,5.25vw,78px); font-weight: 600; font-style: italic; letter-spacing: -.04em; line-height: 1.08; margin: 22px 0; }
+.wisdo-intro em { color: #895818; }
+.wisdo-summary { max-width: 485px; color: #354860; font-size: clamp(17px,1.35vw,20px); line-height: 1.55; }
+.wisdo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.wisdo-hero a { display: flex; align-items: center; gap: 12px; font-weight: 600; transition: background-color .2s,color .2s; }
+.wisdo-actions a { border: 1px solid #bdc8d6; background: #ffffffdf; padding: 14px 22px; border-radius: 999px; }
+.wisdo-actions a:first-child {
+  border: 2px solid transparent;
+  background: linear-gradient(#fffefb,#fff6e8) padding-box, linear-gradient(115deg,#97611d,#f6d694,#a77832,#ffeac4,#966323) border-box;
+  box-shadow: 0 8px 22px #ad71212b;
+}
+.wisdo-actions a:hover, .wisdo-actions a:focus-visible { background: #0b2046; color: white; }
+.wisdo-links { margin: auto; width: 86%; max-width: 1360px; display: grid; grid-template-columns: repeat(3,1fr); }
 .wisdo-links a { justify-content: space-between; padding: 26px 7%; font-size: 18px; }
-.wisdo-links a:hover { color: #214fcb; background: #ffffff90; }
-.wisdo-links svg { transform: rotate(-45deg); color: #214fcb; }
+.wisdo-links a:hover { color: #164581; background: white; }
+.wisdo-links svg { transform: rotate(-45deg); color: #946322; }
 @media(max-width: 900px) {
-  .wisdo-intro, .wisdo-links { grid-template-columns: 1fr; }
+  .wisdo-intro {
+    padding: 112px 6vw 0;
+    background: linear-gradient(170deg,#fffefa,#f7f8fc 55%);
+  }
+  .wisdo-intro > div { max-width: 100%; }
+  .wisdo-intro::after {
+    content: "";
+    display: block;
+    margin: 0 -6vw;
+    height: min(64vw, 390px);
+    background: linear-gradient(#f7f8fc,transparent 23%), url("/pearl-waves.svg") right bottom / cover no-repeat;
+  }
   .wisdo-intro h1 { font-size: clamp(30px,9.5vw,68px); }
-  .wisdo-wave { max-width: 320px; margin: 12px auto 0; }
+  .wisdo-links { grid-template-columns: 1fr; }
   .wisdo-links a { padding: 17px 0; border-bottom: 1px solid #dbe3ef; }
 }
 @media(max-width: 530px) {
