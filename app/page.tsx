@@ -51,7 +51,7 @@ export default function Home() {
           <div>
             <p className="wisdo-label">Wisdo Tech</p>
             <h1>Business software<br />built <em>around you.</em></h1>
-            <p className="wisdo-summary">We build websites, billing systems and AI tools that help your team take orders, track sales and answer customers.</p>
+            <p className="wisdo-summary">We build websites, billing systems and custom tools that help your team take orders, track sales and answer customers.</p>
             <div className="wisdo-actions">
               <Link href="/quote">Start your project <ArrowRight size={18} /></Link>
               <TrackedLink href="/api/whatsapp" eventName="whatsapp_click"
@@ -60,24 +60,11 @@ export default function Home() {
               </TrackedLink>
             </div>
           </div>
-          <svg aria-hidden="true" viewBox="0 0 500 450" className="wisdo-wave" fill="none">
-            <defs>
-              <linearGradient id="wisdo-ink" x1="0%" y1="0%" x2="90%" y2="50%">
-                <stop stopColor="#91baff" /><stop offset=".42" stopColor="#164ddd" />
-                <stop offset=".72" stopColor="#081d55" /><stop offset="1" stopColor="#528bff" />
-              </linearGradient>
-            </defs>
-            {Array.from({ length: 64 }, (_, i) => (
-              <path key={i} stroke={i % 21 === 0 ? "#be8b38" : "url(#wisdo-ink)"}
-                strokeWidth={i % 21 === 0 ? 2.5 : 1.6}
-                d={`M ${12+i} ${115-i} C 115 ${130+i*4} 100 ${415-i} 160 ${395-i*1.6} S 220 ${90+i*2} 250 ${115+i*1.6} S 300 ${420-i*2} 350 ${374-i} S 400 ${60+i*3} ${488-i} ${42+i}`} />
-            ))}
-          </svg>
         </div>
         <nav className="wisdo-links" aria-label="Explore Wisdo">
           <Link href="/portfolio">Client projects <ArrowRight size={18} /></Link>
           <Link href="/tools">Everyday tools <ArrowRight size={18} /></Link>
-          <Link href="/ai-tools">Wisdo AI tools <ArrowRight size={18} /></Link>
+          <Link href="/ai-tools">Business tools <ArrowRight size={18} /></Link>
         </nav>
       </section>
 
